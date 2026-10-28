@@ -114,7 +114,7 @@ Generates 100 partitions (base seed 1000, partition *p* uses seed 1000 + *p*). E
 |---|---|---|
 | 1 | Dataset and manifest | Done |
 | 2 | 100 speaker-disjoint partitions | Done |
-| 3 | Family B codec degradation | Planned |
+| 3 | Family B codec degradation | Ongoing |
 | 4 | XLS-R feature extraction | Planned |
 | 5 | Classification (SVM, k-NN, RF, MLP) | Planned |
 | 6 | Metrics and statistics | Planned |
