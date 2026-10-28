@@ -1,4 +1,13 @@
+# Environment
 .venv/
-data/CREMA-D/
 __pycache__/
 *.pyc
+
+# Raw data (CREMA-D and any later corpora)
+data/
+
+# Audio and feature files (degraded audio, embeddings)
+*.wav
+*.flac
+*.mp3
+*.npy
