@@ -1,36 +1,23 @@
-# 1. Import required libraries
-# 1.1 json is used to read the generated partition files
-# 1.2 math is used for precise floating-point comparisons
-# 1.3 pathlib is used to work with file and folder paths
-# 1.4 pandas is used to load the Task 1 manifest
+# All 100 speaker-disjoint partitions are independently validated.
 
+# 1. Required libraries are imported
 import json
 import math
 from pathlib import Path
-
 import pandas as pd
 
 
-# 2. Define the input paths
-# 2.1 MANIFEST_FILE is the validated manifest created in Task 1
-# 2.2 PARTITIONS_DIR contains the 100 generated partition JSON files
-
+# 2. Input paths are defined
 MANIFEST_FILE = Path("outputs/TASK 1/manifest.csv")
 PARTITIONS_DIR = Path("outputs/TASK 2/partitions")
 
 
-# 3. Define the expected dataset properties
-
+# 3. Expected dataset properties are defined
 EXPECTED_ROWS = 7442
 EXPECTED_SPEAKERS = 91
 
 
-# 4. Define the expected partition configuration
-# 4.1 Every partition must contain exactly:
-#     64 train speakers
-#      9 validation speakers
-#     18 test speakers
-
+# 4. Expected partition settings are defined
 N_TRAIN_SPEAKERS = 64
 N_VAL_SPEAKERS = 9
 N_TEST_SPEAKERS = 18
@@ -41,9 +28,7 @@ SEED_BASE = 1000
 MAX_DEVIATION_PP = 1.0
 
 
-# 5. Define the expected emotion classes
-# 5.1 A fixed order is used for all proportion comparisons
-
+# 5. Emotion classes are defined
 EMOTIONS = [
     "ANG",
     "DIS",
@@ -54,23 +39,21 @@ EMOTIONS = [
 ]
 
 
-# 6. Load the Task 1 manifest
-# 6.1 speaker_id is loaded as a string so that it matches
-#     the speaker IDs stored in the JSON files
-
+# 6. The Task 1 manifest is loaded
 manifest = pd.read_csv(
     MANIFEST_FILE,
     dtype={"speaker_id": str},
 )
 
 
-# 7. Validate the manifest before checking the partitions
-
+# 7. The manifest is validated
+# 7.1 The expected recording count is verified
 assert len(manifest) == EXPECTED_ROWS, (
     f"Expected {EXPECTED_ROWS} manifest rows, "
     f"found {len(manifest)}"
 )
 
+# 7.2 The expected speaker count is verified
 all_speakers = set(
     manifest["speaker_id"].unique()
 )
@@ -80,6 +63,7 @@ assert len(all_speakers) == EXPECTED_SPEAKERS, (
     f"found {len(all_speakers)}"
 )
 
+# 7.3 Emotion labels are verified
 actual_emotions = set(
     manifest["emotion"].unique()
 )
@@ -90,10 +74,7 @@ assert actual_emotions == set(EMOTIONS), (
 )
 
 
-# 8. Calculate the global emotion-class proportions
-# 8.1 These values are independently recalculated from the manifest
-#     rather than trusted from the generated partition files
-
+# 8. Global emotion-class proportions are calculated
 global_class_proportions = (
     manifest["emotion"]
     .value_counts(normalize=True)
@@ -101,24 +82,20 @@ global_class_proportions = (
 )
 
 
-# 9. Find all generated partition files
-
+# 9. Generated partition files are retrieved
 partition_files = sorted(
     PARTITIONS_DIR.glob("p*.json")
 )
 
 
-# 10. Validate that exactly 100 partition files exist
-
+# 10. The total partition count is verified
 assert len(partition_files) == N_PARTITIONS, (
     f"Expected {N_PARTITIONS} partition files, "
     f"found {len(partition_files)}"
 )
 
 
-# 11. Validate the expected filenames
-# 11.1 The required files are p000.json through p099.json
-
+# 11. Partition filenames are validated
 expected_filenames = {
     f"p{partition_id:03d}.json"
     for partition_id in range(N_PARTITIONS)
@@ -135,21 +112,22 @@ assert actual_filenames == expected_filenames, (
 )
 
 
-# 12. Define a function to calculate statistics for one split
-# 12.1 The statistics are recomputed directly from the manifest
-#      so that the JSON values can be independently checked
-
+# 12. Split statistics are calculated
 def calculate_split_statistics(split_speakers):
+
+    # 12.1 Recordings are selected by speaker
     split_data = manifest[
         manifest["speaker_id"].isin(split_speakers)
     ]
 
+    # 12.2 Emotion-class proportions are calculated
     class_proportions = (
         split_data["emotion"]
         .value_counts(normalize=True)
         .reindex(EMOTIONS, fill_value=0.0)
     )
 
+    # 12.3 Split statistics are returned
     return {
         "n_clips": int(len(split_data)),
         "class_proportions": {
@@ -159,14 +137,12 @@ def calculate_split_statistics(split_speakers):
     }
 
 
-# 13. Define a function to calculate the maximum deviation
-# 13.1 The largest difference between a split proportion and
-#      the corresponding global proportion is returned in
-#      percentage points
-
+# 13. Maximum class-proportion deviation is calculated
 def calculate_max_deviation_pp(split_statistics):
+
     deviations = []
 
+    # 13.1 Split proportions are compared with global proportions
     for split_name in ["train", "val", "test"]:
 
         split_proportions = (
@@ -185,33 +161,28 @@ def calculate_max_deviation_pp(split_statistics):
 
             deviations.append(deviation_pp)
 
+    # 13.2 The maximum deviation is returned
     return float(max(deviations))
 
 
-# 14. Store signatures for the final uniqueness check
-
+# 14. Partition signatures are stored
 partition_signatures = []
 
 
-# 15. Store validation results for the final summary
-
+# 15. Validation results are stored
 validated_deviations = []
 
 
-# 16. Validate every partition independently
-
+# 16. All partitions are independently validated
 for expected_partition_id in range(N_PARTITIONS):
 
-    # 16.1 Define the expected file path
-
+    # 16.1 The partition file path is defined
     partition_file = (
         PARTITIONS_DIR
         / f"p{expected_partition_id:03d}.json"
     )
 
-
-    # 16.2 Load the partition JSON
-
+    # 16.2 The partition JSON is loaded
     with partition_file.open(
         "r",
         encoding="utf-8",
@@ -219,9 +190,7 @@ for expected_partition_id in range(N_PARTITIONS):
 
         partition = json.load(file)
 
-
-    # 16.3 Validate the partition ID
-
+    # 16.3 The partition identifier is verified
     assert (
         partition["partition"]
         == expected_partition_id
@@ -232,10 +201,7 @@ for expected_partition_id in range(N_PARTITIONS):
         f"found {partition['partition']}"
     )
 
-
-    # 16.4 Validate the reproducible seed
-    #      Partition p uses seed SEED_BASE + p
-
+    # 16.4 The reproducible seed is verified
     expected_seed = (
         SEED_BASE
         + expected_partition_id
@@ -247,9 +213,7 @@ for expected_partition_id in range(N_PARTITIONS):
         f"found {partition['seed']}"
     )
 
-
-    # 16.5 Read the three speaker lists
-
+    # 16.5 Speaker assignments are retrieved
     train_speakers = partition[
         "train_speakers"
     ]
@@ -262,9 +226,7 @@ for expected_partition_id in range(N_PARTITIONS):
         "test_speakers"
     ]
 
-
-    # 16.6 Validate the number of speakers in each split
-
+    # 16.6 Speaker counts are verified
     assert (
         len(train_speakers)
         == N_TRAIN_SPEAKERS
@@ -295,17 +257,12 @@ for expected_partition_id in range(N_PARTITIONS):
         f"found {len(test_speakers)}"
     )
 
-
-    # 16.7 Convert the speaker lists to sets
-
+    # 16.7 Speaker assignments are converted to sets
     train_set = set(train_speakers)
     val_set = set(val_speakers)
     test_set = set(test_speakers)
 
-
-    # 16.8 Verify that there are no duplicate speakers
-    #      inside an individual split
-
+    # 16.8 Duplicate speakers within splits are rejected
     assert (
         len(train_set)
         == len(train_speakers)
@@ -330,10 +287,7 @@ for expected_partition_id in range(N_PARTITIONS):
         "duplicate speaker found in test split."
     )
 
-
-    # 16.9 PROFESSOR REQUIREMENT (a)
-    #      Verify that the three speaker sets are pairwise disjoint
-
+    # 16.9 Speaker independence is verified
     assert train_set.isdisjoint(val_set), (
         f"{partition_file.name}: "
         "train and validation speakers overlap."
@@ -349,11 +303,7 @@ for expected_partition_id in range(N_PARTITIONS):
         "validation and test speakers overlap."
     )
 
-
-    # 16.10 PROFESSOR REQUIREMENT (b)
-    #       Verify that the union of the three splits is exactly
-    #       the complete set of 91 CREMA-D speakers
-
+    # 16.10 Complete speaker coverage is verified
     partition_speakers = (
         train_set
         | val_set
@@ -366,10 +316,7 @@ for expected_partition_id in range(N_PARTITIONS):
         "the full CREMA-D speaker set."
     )
 
-
-    # 16.11 Independently recalculate the statistics for
-    #       train, validation, and test
-
+    # 16.11 Split statistics are independently recalculated
     split_statistics = {
         "train": calculate_split_statistics(
             train_speakers
@@ -382,9 +329,7 @@ for expected_partition_id in range(N_PARTITIONS):
         ),
     }
 
-
-    # 16.12 Verify the saved clip counts against the manifest
-
+    # 16.12 Stored recording counts are verified
     assert (
         partition["n_train"]
         == split_statistics["train"]["n_clips"]
@@ -412,10 +357,7 @@ for expected_partition_id in range(N_PARTITIONS):
         "the manifest."
     )
 
-
-    # 16.13 Verify that the three clip counts contain
-    #       all 7,442 clips
-
+    # 16.13 Complete recording coverage is verified
     total_partition_clips = (
         partition["n_train"]
         + partition["n_val"]
@@ -432,10 +374,7 @@ for expected_partition_id in range(N_PARTITIONS):
         f"expected {EXPECTED_ROWS}"
     )
 
-
-    # 16.14 Verify that the stored class proportions match
-    #       values independently recalculated from the manifest
-
+    # 16.14 Stored class proportions are validated
     for split_name in [
         "train",
         "val",
@@ -468,20 +407,14 @@ for expected_partition_id in range(N_PARTITIONS):
                 "match the manifest."
             )
 
-
-    # 16.15 Independently recalculate the maximum
-    #       class-proportion deviation
-
+    # 16.15 The maximum deviation is independently recalculated
     recalculated_max_deviation_pp = (
         calculate_max_deviation_pp(
             split_statistics
         )
     )
 
-
-    # 16.16 Verify that the saved maximum deviation matches
-    #       the independently recalculated value
-
+    # 16.16 The stored maximum deviation is verified
     assert math.isclose(
         partition["max_deviation_pp"],
         recalculated_max_deviation_pp,
@@ -493,11 +426,7 @@ for expected_partition_id in range(N_PARTITIONS):
         "match the recalculated value."
     )
 
-
-    # 16.17 PROFESSOR REQUIREMENT (c)
-    #       Every partition must satisfy the maximum
-    #       1.0 percentage-point deviation requirement
-
+    # 16.17 The stratification tolerance is verified
     assert (
         recalculated_max_deviation_pp
         <= MAX_DEVIATION_PP
@@ -509,11 +438,7 @@ for expected_partition_id in range(N_PARTITIONS):
         f"{MAX_DEVIATION_PP:.1f} pp."
     )
 
-
-    # 16.18 Build the partition signature
-    #       The full train / validation / test assignment
-    #       uniquely identifies a partition
-
+    # 16.18 The partition signature is constructed
     signature = (
         tuple(sorted(train_speakers)),
         tuple(sorted(val_speakers)),
@@ -524,16 +449,12 @@ for expected_partition_id in range(N_PARTITIONS):
         signature
     )
 
-
-    # 16.19 Store the validated deviation for the summary
-
+    # 16.19 The validated deviation is stored
     validated_deviations.append(
         recalculated_max_deviation_pp
     )
 
-
-    # 16.20 Print a short validation result
-
+    # 16.20 Partition validation results are reported
     print(
         f"p{expected_partition_id:03d}: "
         f"validated, "
@@ -542,9 +463,7 @@ for expected_partition_id in range(N_PARTITIONS):
     )
 
 
-# 17. PROFESSOR REQUIREMENT (d)
-# 17.1 Explicitly verify that all 100 partitions are unique
-
+# 17. Partition uniqueness is verified
 unique_partition_signatures = set(
     partition_signatures
 )
@@ -558,8 +477,7 @@ assert (
 )
 
 
-# 18. Calculate final validation statistics
-
+# 18. Final validation statistics are calculated
 minimum_deviation = min(
     validated_deviations
 )
@@ -569,8 +487,7 @@ maximum_deviation = max(
 )
 
 
-# 19. Print the final validation summary
-
+# 19. Final validation results are reported
 print()
 print("All 100 partitions validated successfully.")
 

@@ -1,56 +1,39 @@
-# 1. Import required libraries
-# 1.1 json is used to save each partition as a JSON file
-# 1.2 pathlib is used to work with file and folder paths
-# 1.3 numpy provides reproducible random number generation
-# 1.4 pandas is used to load and analyse the Task 1 manifest
+# One hundred speaker-disjoint CREMA-D partitions are generated and validated.
+
+# 1. Required libraries are imported
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# 2. Define the input and output paths
-# 2.1 MANIFEST_FILE is the validated manifest created in Task 1
-# 2.2 PARTITIONS_DIR is where the 100 frozen partition files will be stored
+
+# 2. Input and output paths are defined
 MANIFEST_FILE = Path("outputs/TASK 1/manifest.csv")
 PARTITIONS_DIR = Path("outputs/TASK 2/partitions")
 
-# 3. Define the expected dataset properties
+
+# 3. Expected dataset properties are defined
 EXPECTED_ROWS = 7442
 EXPECTED_SPEAKERS = 91
 
-# 4. Define the partition sizes
-# 4.1 Every partition contains:
-#     64 train speakers
-#      9 validation speakers
-#     18 test speakers
+
+# 4. Partition sizes are defined
 N_TRAIN_SPEAKERS = 64
 N_VAL_SPEAKERS = 9
 N_TEST_SPEAKERS = 18
 
 
-# 5. Define the partition-generation settings
-# 5.1 A total of 100 partitions will be generated
-# 5.2 Partition p uses seed SEED_BASE + p
-#     Example:
-#       p000 -> seed 1000
-#       p001 -> seed 1001
-#       ...
-#       p099 -> seed 1099
+# 5. Partition-generation settings are defined
 N_PARTITIONS = 100
 SEED_BASE = 1000
 
 
-# 6. Define the stratification requirements
-# 6.1 Each split must remain within 1.0 percentage point of the
-#     global emotion-class proportions
-# 6.2 Up to 1,000 random speaker assignments may be tested
-#     for each partition
+# 6. Stratification requirements are defined
 MAX_DEVIATION_PP = 1.0
 MAX_ATTEMPTS = 1000
 
 
-# 7. Define the emotion classes
-# 7.1 A fixed order is used throughout all calculations and JSON files
+# 7. Emotion classes are defined
 EMOTIONS = [
     "ANG",
     "DIS",
@@ -60,8 +43,8 @@ EMOTIONS = [
     "SAD",
 ]
 
-# 8. Validate the configured speaker split
-# 8.1 The three split sizes must together contain all 91 speakers
+
+# 8. The configured speaker split is validated
 total_split_speakers = (
     N_TRAIN_SPEAKERS
     + N_VAL_SPEAKERS
@@ -74,20 +57,20 @@ assert total_split_speakers == EXPECTED_SPEAKERS, (
 )
 
 
-# 9. Load the validated Task 1 manifest
-# 9.1 speaker_id is loaded explicitly as a string so that IDs
-#     are stored consistently in the JSON files
+# 9. The Task 1 manifest is loaded
 manifest = pd.read_csv(
     MANIFEST_FILE,
     dtype={"speaker_id": str},
 )
 
-# 10. Validate the manifest
-# 10.1 The partition generator must start from the complete CREMA-D manifest
+
+# 10. The manifest is validated
+# 10.1 The expected recording count is verified
 assert len(manifest) == EXPECTED_ROWS, (
     f"Expected {EXPECTED_ROWS} rows, found {len(manifest)}"
 )
 
+# 10.2 The expected speaker count is verified
 speaker_ids = sorted(
     manifest["speaker_id"].unique().tolist()
 )
@@ -96,6 +79,7 @@ assert len(speaker_ids) == EXPECTED_SPEAKERS, (
     f"Expected {EXPECTED_SPEAKERS} speakers, found {len(speaker_ids)}"
 )
 
+# 10.3 Emotion labels are verified
 actual_emotions = set(manifest["emotion"].unique())
 
 assert actual_emotions == set(EMOTIONS), (
@@ -103,30 +87,30 @@ assert actual_emotions == set(EMOTIONS), (
 )
 
 
-# 11. Calculate the global emotion-class proportions
-# 11.1 These proportions are the reference distribution against which
-#      train, validation, and test splits will be compared
-# 11.2 Proportions are represented internally as decimal values
+# 11. Global emotion-class proportions are calculated
 global_class_proportions = (
     manifest["emotion"]
     .value_counts(normalize=True)
     .reindex(EMOTIONS, fill_value=0.0)
 )
 
-# 12. Define a function to calculate statistics for one split
-# 12.1 All clips belonging to the selected speakers are collected
-# 12.2 The total number of clips and per-class proportions are returned
+
+# 12. Split statistics are calculated
 def calculate_split_statistics(split_speakers):
+
+    # 12.1 Recordings are selected by speaker
     split_data = manifest[
         manifest["speaker_id"].isin(split_speakers)
     ]
 
+    # 12.2 Emotion-class proportions are calculated
     class_proportions = (
         split_data["emotion"]
         .value_counts(normalize=True)
         .reindex(EMOTIONS, fill_value=0.0)
     )
 
+    # 12.3 Split statistics are returned
     return {
         "n_clips": int(len(split_data)),
         "class_proportions": {
@@ -136,13 +120,12 @@ def calculate_split_statistics(split_speakers):
     }
 
 
-# 13. Define a function to calculate the maximum deviation
-# 13.1 Every class proportion in train, validation, and test is
-#      compared with its corresponding global class proportion
-# 13.2 The largest difference is returned in percentage points
+# 13. Maximum class-proportion deviation is calculated
 def calculate_max_deviation_pp(split_statistics):
+
     deviations = []
 
+    # 13.1 Split proportions are compared with global proportions
     for split_name in ["train", "val", "test"]:
         split_proportions = split_statistics[
             split_name
@@ -156,63 +139,52 @@ def calculate_max_deviation_pp(split_statistics):
 
             deviations.append(deviation_pp)
 
+    # 13.2 The maximum deviation is returned
     return float(max(deviations))
 
 
-# 14. Create the output directory
-# 14.1 Existing partition files with the same names will be overwritten
-#      during this generation step
+# 14. The output directory is created
 PARTITIONS_DIR.mkdir(
     parents=True,
     exist_ok=True,
 )
 
 
-# 15. Store generated partitions in memory
-# 15.1 This will later allow all 100 assignments to be checked
-#      explicitly for uniqueness
+# 15. Generated partitions are stored in memory
 generated_partitions = []
 
 
-# 16. Generate partitions p000 through p099
+# 16. One hundred speaker-disjoint partitions are generated
 for partition_id in range(N_PARTITIONS):
 
-    # 16.1 Calculate the reproducible seed for this partition
+    # 16.1 The reproducible seed is calculated
     seed = SEED_BASE + partition_id
 
-    # 16.2 Create an independent random number generator
-    #      for this partition
+    # 16.2 An independent random generator is initialized
     rng = np.random.default_rng(seed)
 
-    # 16.3 Variables used to track the accepted and best candidate
+    # 16.3 Partition candidates are initialized
     accepted_partition = None
     accepted_attempt = None
 
     best_partition = None
     best_deviation_pp = float("inf")
 
-
-    # 16.4 Try up to 1,000 random speaker assignments
-
+    # 16.4 Random speaker assignments are generated
     for attempt in range(1, MAX_ATTEMPTS + 1):
 
-        # Randomly shuffle all 91 speakers
         shuffled_speakers = rng.permutation(
             speaker_ids
         ).tolist()
 
-
-        # 16.5 Assign the first 64 speakers to TRAIN
-
+        # 16.5 Training speakers are assigned
         train_speakers = sorted(
             shuffled_speakers[
                 :N_TRAIN_SPEAKERS
             ]
         )
 
-
-        # 16.6 Assign the next 9 speakers to VALIDATION
-
+        # 16.6 Validation speakers are assigned
         val_start = N_TRAIN_SPEAKERS
 
         val_end = (
@@ -226,50 +198,36 @@ for partition_id in range(N_PARTITIONS):
             ]
         )
 
-
-        # 16.7 Assign the remaining 18 speakers to TEST
-
+        # 16.7 Testing speakers are assigned
         test_speakers = sorted(
             shuffled_speakers[
                 val_end:
             ]
         )
 
-
-        # 16.8 Verify the required number of speakers in each split
-
+        # 16.8 Speaker counts are verified
         assert len(train_speakers) == N_TRAIN_SPEAKERS
         assert len(val_speakers) == N_VAL_SPEAKERS
         assert len(test_speakers) == N_TEST_SPEAKERS
 
-
-        # 16.9 Convert the speaker lists to sets
-        #      for disjointness and completeness checks
-
+        # 16.9 Speaker lists are converted to sets
         train_set = set(train_speakers)
         val_set = set(val_speakers)
         test_set = set(test_speakers)
 
-
-        # 16.10 Verify speaker-disjointness
-        #       No speaker may appear in more than one split
-
+        # 16.10 Speaker independence is verified
         assert train_set.isdisjoint(val_set)
         assert train_set.isdisjoint(test_set)
         assert val_set.isdisjoint(test_set)
 
-
-        # 16.11 Verify that all 91 speakers are represented
-
+        # 16.11 Complete speaker coverage is verified
         assert (
             train_set
             | val_set
             | test_set
         ) == set(speaker_ids)
 
-
-        # 16.12 Calculate statistics for train, validation, and test
-
+        # 16.12 Split statistics are calculated
         split_statistics = {
             "train": calculate_split_statistics(
                 train_speakers
@@ -282,20 +240,14 @@ for partition_id in range(N_PARTITIONS):
             ),
         }
 
-
-        # 16.13 Calculate the largest class-proportion deviation
-        #       across every class and every split
-
+        # 16.13 The maximum class deviation is calculated
         max_deviation_pp = (
             calculate_max_deviation_pp(
                 split_statistics
             )
         )
 
-
-        # 16.14 Construct the candidate partition
-        #       using the professor's required JSON structure
-
+        # 16.14 The candidate partition is constructed
         candidate_partition = {
             "partition": partition_id,
             "seed": seed,
@@ -331,30 +283,18 @@ for partition_id in range(N_PARTITIONS):
             "max_deviation_pp": max_deviation_pp,
         }
 
-
-        # 16.15 Keep the best candidate seen so far
-        #       This is required in case no candidate reaches
-        #       the 1.0 percentage-point threshold
-
+        # 16.15 The best candidate is retained
         if max_deviation_pp < best_deviation_pp:
             best_deviation_pp = max_deviation_pp
             best_partition = candidate_partition
 
-
-        # 16.16 Accept the first candidate that satisfies
-        #       the professor's <= 1.0 pp requirement
-
+        # 16.16 An acceptable candidate is selected
         if max_deviation_pp <= MAX_DEVIATION_PP:
             accepted_partition = candidate_partition
             accepted_attempt = attempt
             break
 
-
-    # 17. Select the final partition
-    # 17.1 Normally an acceptable candidate should have been found
-    # 17.2 If none was accepted after 1,000 attempts, keep the
-    #      best draw seen and log its deviation
-
+    # 17. The final partition is selected
     if accepted_partition is not None:
         final_partition = accepted_partition
 
@@ -372,19 +312,13 @@ for partition_id in range(N_PARTITIONS):
             f"{best_deviation_pp:.6f} pp"
         )
 
-
-    # 18. Define the output filename
-    # 18.1 Three-digit partition numbering is used:
-    #      p000.json ... p099.json
-
+    # 18. The partition output path is defined
     output_file = (
         PARTITIONS_DIR
         / f"p{partition_id:03d}.json"
     )
 
-
-    # 19. Save the partition as formatted JSON
-
+    # 19. The partition is saved as JSON
     with output_file.open(
         "w",
         encoding="utf-8",
@@ -395,16 +329,12 @@ for partition_id in range(N_PARTITIONS):
             indent=2,
         )
 
-
-    # 20. Keep the partition for the final uniqueness check
-
+    # 20. The generated partition is retained
     generated_partitions.append(
         final_partition
     )
 
-
-    # 21. Print a short generation summary for this partition
-
+    # 21. Partition generation results are reported
     if accepted_attempt is not None:
         print(
             f"p{partition_id:03d}: "
@@ -424,18 +354,14 @@ for partition_id in range(N_PARTITIONS):
         )
 
 
-# 22. Verify that exactly 100 partitions were generated
-
+# 22. The total partition count is verified
 assert len(generated_partitions) == N_PARTITIONS, (
     f"Expected {N_PARTITIONS} partitions, "
     f"generated {len(generated_partitions)}"
 )
 
 
-# 23. Build a unique signature for every partition
-# 23.1 A partition is defined by its complete train, validation,
-#      and test speaker assignment
-
+# 23. Unique partition signatures are constructed
 partition_signatures = []
 
 for partition in generated_partitions:
@@ -449,10 +375,7 @@ for partition in generated_partitions:
     partition_signatures.append(signature)
 
 
-# 24. Explicitly verify that all 100 partitions are different
-# 24.1 Different seeds are not assumed to guarantee uniqueness;
-#      uniqueness is checked directly as required by the professor
-
+# 24. Partition uniqueness is verified
 unique_partition_signatures = set(
     partition_signatures
 )
@@ -466,8 +389,7 @@ assert (
 )
 
 
-# 25. Calculate final generation statistics
-
+# 25. Final generation statistics are calculated
 maximum_deviation_across_partitions = max(
     partition["max_deviation_pp"]
     for partition in generated_partitions
@@ -479,8 +401,7 @@ minimum_deviation_across_partitions = min(
 )
 
 
-# 26. Print the final Task 2.4 summary
-
+# 26. Final generation results are reported
 print()
 print("All partitions generated successfully.")
 

@@ -1,13 +1,35 @@
-# Environment
+# 1. Local environments and settings are excluded
 .venv/
+.vscode/
+.env
+.env.*
+!.env.example
+
+# 2. Python cache files are excluded
 __pycache__/
 *.pyc
+.pytest_cache/
 
-# Raw data (CREMA-D and any later corpora)
+# 3. Original and generated datasets are excluded
 data/
 
-# Audio and feature files (degraded audio, embeddings)
+# 4. Pilot audio outputs are excluded
+pilot/**/output/
+
+# 5. Generated audio files are exclude
 *.wav
 *.flac
 *.mp3
+*.m4a
+*.ogg
+*.gsm
+*.codec2
+*.g722
+*.g726
+
+# 6. Generated numerical data is excluded
 *.npy
+*.npz
+
+# 7. Processing logs are excluded
+*.log

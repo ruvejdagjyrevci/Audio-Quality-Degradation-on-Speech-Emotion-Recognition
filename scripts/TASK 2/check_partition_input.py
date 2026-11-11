@@ -1,15 +1,15 @@
-# 1. Import required libraries
-# 1.1 pathlib is used to work with file paths
-# 1.2 pandas is used to load and inspect the Task 1 manifest
+# The Task 1 manifest is validated for Task 2 partitioning.
+
+# 1. Required libraries are imported
 from pathlib import Path
 import pandas as pd
 
-# 2. Define the input manifest path
-# 2.1 The validated manifest created in Task 1 is used as the input for Task 2
+
+# 2. The input manifest path is defined
 MANIFEST_FILE = Path("outputs/TASK 1/manifest.csv")
 
-# 3. Define the expected dataset properties
-# 3.1 These values confirm that Task 2 starts from the correct CREMA-D dataset
+
+# 3. Expected dataset properties are defined
 EXPECTED_ROWS = 7442
 EXPECTED_SPEAKERS = 91
 
@@ -21,16 +21,15 @@ EXPECTED_CLASS_COUNTS = {
     "NEU": 1087,
     "SAD": 1271,
 }
+
 EXPECTED_EMOTIONS = set(EXPECTED_CLASS_COUNTS.keys())
 
-# 4. Load the Task 1 manifest
-# 4.1 Each row represents one CREMA-D audio clip
+
+# 4. The Task 1 manifest is loaded
 manifest = pd.read_csv(MANIFEST_FILE)
 
 
-# 5. Validate the columns required for Task 2
-# 5.1 speaker_id is required for speaker-disjoint partitioning
-# 5.2 emotion is required for checking class proportions
+# 5. Required manifest columns are validated
 required_columns = {
     "path",
     "speaker_id",
@@ -40,6 +39,7 @@ required_columns = {
     "duration_s",
     "sample_rate",
 }
+
 missing_columns = required_columns - set(manifest.columns)
 
 assert not missing_columns, (
@@ -47,14 +47,13 @@ assert not missing_columns, (
 )
 
 
-# 6. Validate the total number of clips
-# 6.1 The manifest should contain exactly 7,442 rows
+# 6. The total recording count is verified
 assert len(manifest) == EXPECTED_ROWS, (
     f"Expected {EXPECTED_ROWS} rows, found {len(manifest)}"
 )
 
-# 7. Extract and validate the unique speakers
-# 7.1 Task 2 will partition these speakers into train, validation, and test sets
+
+# 7. Unique speaker identifiers are validated
 speaker_ids = sorted(
     manifest["speaker_id"]
     .astype(str)
@@ -65,44 +64,38 @@ assert len(speaker_ids) == EXPECTED_SPEAKERS, (
     f"Expected {EXPECTED_SPEAKERS} speakers, found {len(speaker_ids)}"
 )
 
-# 8. Validate the emotion labels
-# 8.1 CREMA-D should contain exactly the six expected emotion classes
 
+# 8. Emotion labels are validated
 actual_emotions = set(manifest["emotion"].unique())
+
 assert actual_emotions == EXPECTED_EMOTIONS, (
     f"Unexpected emotion labels found: {sorted(actual_emotions)}"
 )
 
 
-# 9. Calculate the global emotion-class counts
-# 9.1 These counts represent the class distribution of the full dataset
+# 9. Global emotion-class counts are calculated
 global_class_counts = (
     manifest["emotion"]
     .value_counts()
     .sort_index()
 )
 
-# 10. Validate the global emotion-class counts
-# 10.1 The counts must match the validated CREMA-D distribution from Task 1
+
+# 10. Global emotion-class counts are validated
 assert global_class_counts.to_dict() == EXPECTED_CLASS_COUNTS, (
     f"Class counts do not match: {global_class_counts.to_dict()}"
 )
 
 
-# 11. Calculate the global emotion-class proportions
-# 11.1 These proportions will later be used to evaluate the class balance
-#      of the train, validation, and test splits
+# 11. Global emotion-class proportions are calculated
 global_class_proportions = (
     manifest["emotion"]
     .value_counts(normalize=True)
     .sort_index()
 )
 
-# 12. Calculate the number of clips belonging to each speaker
-# 12.1 These counts are inspected because entire speakers will be assigned
-#      to train, validation, or test
-# 12.2 No fixed clip-count range is enforced because the official dataset
-#      does not contain exactly the same number of clips for every speaker
+
+# 12. Recordings per speaker are calculated
 clips_per_speaker = (
     manifest
     .groupby("speaker_id")
@@ -111,8 +104,7 @@ clips_per_speaker = (
 )
 
 
-# 13. Print a summary of the Task 2 input validation
-# 13.1 These outputs confirm that the manifest is ready for partition generation
+# 13. Input validation results are reported
 print("Task 2 input validation completed successfully.")
 
 print()

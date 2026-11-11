@@ -57,23 +57,50 @@ Expected location: `data/CREMA-D/AudioWAV/` containing 7,442 `.wav` files.
 ## Structure
 ```
 Audio-Quality-Degradation-on-Speech-Emotion-Recognition/
-├── data/                         # CREMA-D audio (not tracked by git)
+│
+├── data/                              # Local datasets (excluded from Git)
+│   ├── CREMA-D/
+│   │   └── AudioWAV/                  # 7,442 original WAV recordings
+│   └── degraded_audio/
+│       ├── identity/                  # 7,442 identity FLAC recordings
+│       └── family_b/                  # 25 codec conditions, 186,050 FLAC files
+│
 ├── scripts/
 │   ├── TASK 1/
 │   │   └── build_manifest.py
-│   └── TASK 2/
-│       ├── check_partition_input.py
-│       ├── build_partitions.py
-│       └── validate_partitions.py
+│   ├── TASK 2/
+│   │   ├── check_partition_input.py
+│   │   ├── build_partitions.py
+│   │   └── validate_partitions.py
+│   └── TASK 3/
+│       ├── audio_paths.py
+│       ├── codec_config.py
+│       ├── generate_identity.py
+│       ├── generate_identity_batch.py
+│       └── generate_family_b.py
+│
+├── pilot/
+│   └── TASK 3/
+│       ├── scripts/
+│       │   ├── generate_g711_ulaw.py
+│       │   ├── pilot_g711_ulaw.py
+│       │   └── validate_g711_ulaw.py
+│       └── output/                    # Pilot audio files (excluded from Git)
+│
 ├── outputs/
 │   ├── TASK 1/
-│   │   └── manifest.csv          # one row per clip
-│   └── TASK 2/
-│       └── partitions/           # p000.json … p099.json (frozen)
+│   │   └── manifest.csv               # 7,442 recording metadata entries
+│   ├── TASK 2/
+│   │   └── partitions/                # 100 frozen partitions (p000–p099)
+│   └── TASK 3/
+│       ├── environment_versions.txt
+│       ├── family_b_processing_record.txt
+│       └── identity_generation.log
+│
+├── .gitignore
 ├── requirements.txt
 ├── LICENSE
 └── README.md
-```
 
 ## Configuration
 ```bash
@@ -95,7 +122,7 @@ python -m pip install -r requirements.txt
 python "scripts/TASK 1/build_manifest.py"
 ```
 
-Produces `outputs/TASK 1/manifest.csv` with columns `path, speaker_id, emotion, intensity, sentence, duration_s, sample_rate`, and checks 7,442 rows, 91 speakers and the exact class counts.
+Produces `outputs/TASK 1/manifest.csv` with columns `path, speaker_id, emotion, intensity, sentence, duration_s, sample_rate`, and checks 7,442 rows, 91 speakers, and the exact class counts.
 
 ### Task 2 — Speaker-disjoint partitions
 
@@ -109,13 +136,56 @@ Generates 100 partitions (base seed 1000, partition *p* uses seed 1000 + *p*). E
 
 **The partition files are frozen and committed.** Do not regenerate them: a different library version could produce different splits and silently invalidate all results. Use the committed files.
 
+### Task 3 — Audio Quality Degradation (Family B)
+
+**1. Verify codec configurations and audio paths**
+
+```bash
+python "scripts/TASK 3/codec_config.py"
+python "scripts/TASK 3/audio_paths.py"
+python "scripts/TASK 3/generate_family_b.py"
+```
+
+Validates the 25 Family B codec configurations, output paths, and FFmpeg encoding arguments without generating audio.
+
+**2. Generate identity-control recordings**
+
+```bash
+python "scripts/TASK 3/generate_identity_batch.py" --all
+```
+
+Generates 7,442 lossless identity FLAC recordings under `data/degraded_audio/identity/`, preserving the original PCM samples.
+
+**3. Generate the complete Family B dataset**
+
+```bash
+python -c "import sys; sys.path.insert(0, 'scripts/TASK 3'); from generate_family_b import generate_family_b_batch; generate_family_b_batch()"
+```
+
+Applies all 25 codec conditions independently to the 7,442 original CREMA-D recordings, generating **186,050 FLAC files** under `data/degraded_audio/family_b/`.
+
+Every output is restored to 16 kHz, mono, 16-bit audio with its original sample count preserved. Existing non-empty outputs are skipped to support safe resumption.
+
+**4. Final validation**
+
+The generated dataset was independently validated for file counts, readability, FLAC properties, sample-count preservation, and bit-exact identity controls.
+
+All validation checks passed. The processing settings, software versions, and observed warnings are documented in:
+
+`outputs/TASK 3/family_b_processing_record.txt`
+
+**Final result:** 186,050 codec-degraded FLAC recordings and 7,442 identity controls, totaling **193,492 validated FLAC recordings**.
+
+*Note: The original CREMA-D recordings must be available locally under `data/CREMA-D/AudioWAV/`. Audio datasets are excluded from GitHub. The final validation was performed through separate verification commands rather than a dedicated Task 3 validation script.*
+
+
 ## Progress
 | Task | Description | Status |
 |---|---|---|
 | 1 | Dataset and manifest | Done |
 | 2 | 100 speaker-disjoint partitions | Done |
-| 3 | Family B codec degradation | Ongoing |
-| 4 | XLS-R feature extraction | Planned |
+| 3 | Family B codec degradation | Done |
+| 4 | XLS-R feature extraction | Ongoing |
 | 5 | Classification (SVM, k-NN, RF, MLP) | Planned |
 | 6 | Metrics and statistics | Planned |
 | 7 | Analysis and report | Planned |

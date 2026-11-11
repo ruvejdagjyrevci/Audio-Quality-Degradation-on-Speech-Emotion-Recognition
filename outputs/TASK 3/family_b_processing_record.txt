@@ -1,0 +1,68 @@
+FAMILY B PROCESSING RECORD
+=======================================================
+Recorded: 2026-11-10T23:35:38.320070+01:00
+
+SOFTWARE ENVIRONMENT
+Operating system: Windows-11-10.0.26300-SP0
+Python: 3.14.7
+ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+
+DATASET
+Original recordings: 7442
+Identity controls: 7442
+Family B codec conditions: 25
+Family B FLAC recordings: 186050
+
+PROCESSING METHODOLOGY
+Source: Original clean CREMA-D WAV recordings
+Processing: Independent codec encode/decode round-trip
+Final format: Lossless FLAC, 16000 Hz, mono, 16-bit
+Length: Original sample count restored by end padding/trimming
+Codec-delay correction: Not applied
+Existing output files: Preserved without overwriting
+
+CODEC CONFIGURATIONS
+g711_ulaw: {'encoder': 'pcm_mulaw', 'bitrate_bps': None, 'sample_rate_hz': 8000}
+g711_alaw: {'encoder': 'pcm_alaw', 'bitrate_bps': None, 'sample_rate_hz': 8000}
+g726_16k: {'encoder': 'g726', 'bitrate_bps': 16000, 'sample_rate_hz': 8000}
+g726_24k: {'encoder': 'g726', 'bitrate_bps': 24000, 'sample_rate_hz': 8000}
+g726_32k: {'encoder': 'g726', 'bitrate_bps': 32000, 'sample_rate_hz': 8000}
+g726_40k: {'encoder': 'g726', 'bitrate_bps': 40000, 'sample_rate_hz': 8000}
+g722_64k: {'encoder': 'g722', 'bitrate_bps': 64000, 'sample_rate_hz': 16000}
+gsm_fr: {'encoder': 'libgsm', 'bitrate_bps': None, 'sample_rate_hz': 8000}
+opus_6k: {'encoder': 'libopus', 'bitrate_bps': 6000, 'sample_rate_hz': None, 'application': 'voip'}
+opus_8k: {'encoder': 'libopus', 'bitrate_bps': 8000, 'sample_rate_hz': None, 'application': 'voip'}
+opus_12k: {'encoder': 'libopus', 'bitrate_bps': 12000, 'sample_rate_hz': None, 'application': 'voip'}
+opus_16k: {'encoder': 'libopus', 'bitrate_bps': 16000, 'sample_rate_hz': None, 'application': 'voip'}
+opus_24k: {'encoder': 'libopus', 'bitrate_bps': 24000, 'sample_rate_hz': None, 'application': 'voip'}
+opus_32k: {'encoder': 'libopus', 'bitrate_bps': 32000, 'sample_rate_hz': None, 'application': 'voip'}
+opus_64k: {'encoder': 'libopus', 'bitrate_bps': 64000, 'sample_rate_hz': None, 'application': 'voip'}
+speex_nb: {'encoder': 'libspeex', 'bitrate_bps': None, 'sample_rate_hz': 8000}
+codec2_3200: {'encoder': 'libcodec2', 'bitrate_bps': 3200, 'sample_rate_hz': 8000, 'mode': 0}
+codec2_2400: {'encoder': 'libcodec2', 'bitrate_bps': 2400, 'sample_rate_hz': 8000, 'mode': 1}
+codec2_1600: {'encoder': 'libcodec2', 'bitrate_bps': 1600, 'sample_rate_hz': 8000, 'mode': 2}
+mp3_32k: {'encoder': 'libmp3lame', 'bitrate_bps': 32000, 'sample_rate_hz': None}
+mp3_64k: {'encoder': 'libmp3lame', 'bitrate_bps': 64000, 'sample_rate_hz': None}
+mp3_128k: {'encoder': 'libmp3lame', 'bitrate_bps': 128000, 'sample_rate_hz': None}
+aac_32k: {'encoder': 'aac', 'bitrate_bps': 32000, 'sample_rate_hz': 48000}
+aac_64k: {'encoder': 'aac', 'bitrate_bps': 64000, 'sample_rate_hz': 48000}
+aac_128k: {'encoder': 'aac', 'bitrate_bps': 128000, 'sample_rate_hz': 48000}
+
+FINAL VALIDATION RESULTS
+3.7.1: PASS - 7442 FLAC files per codec
+3.7.2: PASS - 186050 FLAC files total
+3.7.3: PASS - All outputs readable and non-empty
+3.7.4: PASS - All outputs 16 kHz, mono, 16-bit
+3.7.5: PASS - All original sample counts preserved
+3.7.6: PASS - All identity controls bit-exact
+
+ERRORS AND WARNINGS
+Unresolved fatal processing failures: None reported
+FFmpeg warnings observed during processing:
+- Guessed Channel Layout: mono
+- Estimating duration from bitrate
+- Speex: frames left in queue on closing
+- G.726: Frame invalidly split, missing parser?
+Warning messages were not individually investigated.
+All generated FLAC outputs passed final validation.
