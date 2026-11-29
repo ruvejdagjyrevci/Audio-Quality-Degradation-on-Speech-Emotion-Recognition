@@ -1,0 +1,81 @@
+TASK 4.8.8 - TERMINAL EVIDENCE
+=================================================================
+Recorded: 2026-11-30T00:37:32.740454+01:00
+Model: facebook/wav2vec2-xls-r-300m
+
+PASS  clean              (7442, 2048)  float16
+PASS  identity           (7442, 2048)  float16
+PASS  aac_128k           (7442, 2048)  float16
+PASS  aac_32k            (7442, 2048)  float16
+PASS  aac_64k            (7442, 2048)  float16
+PASS  codec2_1600        (7442, 2048)  float16
+PASS  codec2_2400        (7442, 2048)  float16
+PASS  codec2_3200        (7442, 2048)  float16
+PASS  g711_alaw          (7442, 2048)  float16
+PASS  g711_ulaw          (7442, 2048)  float16
+PASS  g722_64k           (7442, 2048)  float16
+PASS  g726_16k           (7442, 2048)  float16
+PASS  g726_24k           (7442, 2048)  float16
+PASS  g726_32k           (7442, 2048)  float16
+PASS  g726_40k           (7442, 2048)  float16
+PASS  gsm_fr             (7442, 2048)  float16
+PASS  mp3_128k           (7442, 2048)  float16
+PASS  mp3_32k            (7442, 2048)  float16
+PASS  mp3_64k            (7442, 2048)  float16
+PASS  opus_12k           (7442, 2048)  float16
+PASS  opus_16k           (7442, 2048)  float16
+PASS  opus_24k           (7442, 2048)  float16
+PASS  opus_32k           (7442, 2048)  float16
+PASS  opus_64k           (7442, 2048)  float16
+PASS  opus_6k            (7442, 2048)  float16
+PASS  opus_8k            (7442, 2048)  float16
+PASS  speex_nb           (7442, 2048)  float16
+
+FEATURE ARRAYS:              27/27 PASSED
+METADATA FILES:              27/27 PRESENT
+CLEAN-IDENTITY EQUIVALENCE:  PASSED
+FINAL VALIDATION REPORT:     PRESENT
+
+PREVIOUS FINAL VALIDATION REPORT
+-----------------------------------------------------------------
+# Task 4.7 - Final Feature Validation
+
+Validation date (UTC): 2026-11-29T23:09:41.498581+00:00
+
+## Scope
+- Dataset: CREMA-D
+- Model: facebook/wav2vec2-xls-r-300m
+- Conditions: 25 Family B codecs, Clean, Identity
+- Feature arrays: 27
+- Recordings per condition: 7,442
+- Feature dimensions: 2,048
+- Storage dtype: float16
+- Total feature vectors: 200,934
+
+## Validation Results
+
+| Item | Verification | Result |
+|---|---|---|
+| 4.7.1 | Output completeness | PASSED |
+| 4.7.2 | Feature array readability | PASSED |
+| 4.7.3 | Feature dimensions | PASSED |
+| 4.7.4 | Numerical integrity | PASSED |
+| 4.7.5 | Manifest alignment (extraction code review) | PASSED |
+| 4.7.6 | Extraction configuration consistency | PASSED |
+| 4.7.7 | Clean and Identity equivalence | PASSED |
+| 4.7.8 | Metadata validation | PASSED |
+
+## Observations and Exceptions
+- No unresolved failures were reported during final validation.
+- Interrupted Family B extractions were successfully resumed from checkpoints.
+- Clean and Identity feature arrays match bit-for-bit.
+- Manifest alignment was verified through extraction ordering and row-indexing logic, not by re-extracting individual recordings.
+- Family B metadata timestamps reflect metadata-file generation and should not be interpreted as original extraction completion times.
+
+## Conclusion
+All 27 expected feature arrays and corresponding metadata
+files passed the completed Task 4.7 validation checks.
+The feature outputs are ready for Task 5 preparation.
+
+
+TASK 4.8.8 EVIDENCE CHECK: PASSED

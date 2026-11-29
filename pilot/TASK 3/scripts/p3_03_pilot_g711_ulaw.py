@@ -2,8 +2,8 @@
 
 # 1. Required functions are imported
 from audio_paths import CLEAN_AUDIO_DIR
-from generate_g711_ulaw import generate_g711_ulaw
-from validate_g711_ulaw import validate_g711_ulaw
+from p3_01_generate_g711_ulaw import generate_g711_ulaw
+from p3_02_validate_g711_ulaw import validate_g711_ulaw
 
 
 # 2. The pilot recordings are defined

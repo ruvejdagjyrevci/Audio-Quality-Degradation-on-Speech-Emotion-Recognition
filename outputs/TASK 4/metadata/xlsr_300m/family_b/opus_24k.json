@@ -1,0 +1,28 @@
+{
+  "condition_id": "opus_24k",
+  "condition_type": "family_b",
+  "configured_batch_size": 1,
+  "device": "cpu",
+  "extraction_completed_at_utc": "2026-11-29T23:00:11+00:00",
+  "feature_dtype": "float16",
+  "feature_file": "data/features/xlsr_300m/family_b/opus_24k.npy",
+  "feature_shape": [
+    7442,
+    2048
+  ],
+  "hidden_size": 1024,
+  "manifest_file": "outputs/TASK 1/manifest.csv",
+  "manifest_sha256": "9316469aa8d2ea0cd6928fdae078e31d37eaae740857c38ad66feefff2590fd0",
+  "model_id": "facebook/wav2vec2-xls-r-300m",
+  "model_revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+  "numpy_version": "2.5.3",
+  "pooling": "temporal_mean_and_population_std",
+  "pooling_excludes_padding": true,
+  "python_version": "3.14.7",
+  "row_order": "Task 1 manifest order",
+  "sample_rate_hz": 16000,
+  "seed": 42,
+  "selected_hidden_state": 12,
+  "torch_version": "2.15.0",
+  "transformers_version": "5.22.2"
+}

@@ -1,0 +1,33 @@
+4.1.2: PASS | Rows=7442, speakers=91, classes={'ANG': 1271, 'DIS': 1271, 'FEA': 1271, 'HAP': 1271, 'NEU': 1087, 'SAD': 1271}, metadata_valid=True
+4.1.3: PASS | WAV files=7442, paths_valid=True, invalid_wavs=0
+4.1.4: PASS | Identity files=7442, invalid_headers=0, sample_metadata_valid=True
+4.1.5: PASS | Conditions=25, FLAC files=186050, expected=186050
+  g711_ulaw: 7442/7442 files, PASS
+  g711_alaw: 7442/7442 files, PASS
+  g726_16k: 7442/7442 files, PASS
+  g726_24k: 7442/7442 files, PASS
+  g726_32k: 7442/7442 files, PASS
+  g726_40k: 7442/7442 files, PASS
+  g722_64k: 7442/7442 files, PASS
+  gsm_fr: 7442/7442 files, PASS
+  opus_6k: 7442/7442 files, PASS
+  opus_8k: 7442/7442 files, PASS
+  opus_12k: 7442/7442 files, PASS
+  opus_16k: 7442/7442 files, PASS
+  opus_24k: 7442/7442 files, PASS
+  opus_32k: 7442/7442 files, PASS
+  opus_64k: 7442/7442 files, PASS
+  speex_nb: 7442/7442 files, PASS
+  codec2_3200: 7442/7442 files, PASS
+  codec2_2400: 7442/7442 files, PASS
+  codec2_1600: 7442/7442 files, PASS
+  mp3_32k: 7442/7442 files, PASS
+  mp3_64k: 7442/7442 files, PASS
+  mp3_128k: 7442/7442 files, PASS
+  aac_32k: 7442/7442 files, PASS
+  aac_64k: 7442/7442 files, PASS
+  aac_128k: 7442/7442 files, PASS
+4.1.6: PASS | Manifest rows=7442, unique recording identifiers=7442
+Manifest order SHA256: 4e980e1ad0e30318f900b5530226418434f3bc8e684c77a15cbf4996ae136fd2
+
+Overall result: PASSED
