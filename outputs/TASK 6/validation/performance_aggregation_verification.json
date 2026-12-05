@@ -1,0 +1,41 @@
+{
+  "task": "6.4",
+  "status": "PASSED",
+  "activities": {
+    "6.4.1": "PASSED",
+    "6.4.2": "PASSED",
+    "6.4.3": "PASSED",
+    "6.4.4": "PASSED",
+    "6.4.5": "PASSED",
+    "6.4.6": "PASSED",
+    "6.4.7": "PASSED"
+  },
+  "source": "outputs/TASK 5/results/stage2/mismatched_results.csv",
+  "source_sha256": "ac2e59d1b4101942af49ac1fc059854b47daf6157d10e7438b6d661df8ec64c8",
+  "source_csv_unchanged": true,
+  "evaluation_records": 10800,
+  "aggregation_groups": 108,
+  "partitions_per_group": 100,
+  "primary_metric": "macro_f1",
+  "secondary_metric": "accuracy",
+  "aggregation": "unweighted_partition_level",
+  "standard_deviation_ddof": 1,
+  "percentiles": [
+    2.5,
+    97.5
+  ],
+  "percentile_method": "linear",
+  "interval_type": "empirical_percentile_interval",
+  "numerical_tolerance": 1e-12,
+  "chance_accuracy_uniform": 0.16666666666666666,
+  "chance_accuracy_majority_corpus": 0.1707874227358237,
+  "sample_count_note": "n_test_total counts test observations across partitions, not unique recordings.",
+  "validation": {
+    "groups_checked": 108,
+    "statistics_checked": 864,
+    "maximum_absolute_difference": 3.3306690738754696e-16,
+    "discrepancies": 0
+  },
+  "output": "outputs/TASK 6/results/performance_aggregation.csv",
+  "output_sha256": "452e260271b5e6edef24857ca09e4a87ad74ffab87a846357520e01563b06828"
+}

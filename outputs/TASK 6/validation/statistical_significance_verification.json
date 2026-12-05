@@ -1,0 +1,77 @@
+{
+  "task": "6.6",
+  "status": "PASSED",
+  "activities": {
+    "6.6.1": "PASSED",
+    "6.6.2": "PASSED",
+    "6.6.3": "PASSED",
+    "6.6.4": "PASSED",
+    "6.6.5": "PASSED",
+    "6.6.6": "PASSED",
+    "6.6.7": "PASSED",
+    "6.6.8": "PASSED"
+  },
+  "primary_metric": "macro_f1",
+  "secondary_metric": "accuracy",
+  "statistical_test": "wilcoxon_signed_rank",
+  "null_hypothesis": "Paired differences are symmetric about zero.",
+  "alternative_hypothesis": "two-sided",
+  "alpha": 0.05,
+  "zero_method": "wilcox",
+  "continuity_correction": false,
+  "p_value_method": "auto",
+  "rank_input_rounding_decimals": 12,
+  "all_zero_convention": {
+    "statistic": 0.0,
+    "p_value": 1.0
+  },
+  "multiple_comparison_method": "Holm",
+  "primary_correction_family": "25 codec comparisons per classifier per metric",
+  "additional_correction_family": "100 codec comparisons per metric",
+  "identity_excluded": true,
+  "clean_self_comparisons_excluded": true,
+  "numerical_tolerance": 1e-12,
+  "scipy_version": "1.18.1",
+  "numpy_version": "2.5.3",
+  "pandas_version": "3.0.6",
+  "summary": {
+    "accuracy": {
+      "tests": 100,
+      "significant_raw": 93,
+      "significant_holm_classifier": 93,
+      "significant_holm_global": 93,
+      "all_zero_tests": 0
+    },
+    "macro_f1": {
+      "tests": 100,
+      "significant_raw": 93,
+      "significant_holm_classifier": 91,
+      "significant_holm_global": 90,
+      "all_zero_tests": 0
+    }
+  },
+  "validation": {
+    "statistical_tests_checked": 200,
+    "primary_tests_checked": 100,
+    "secondary_tests_checked": 100,
+    "holm_adjustments_checked": 400,
+    "maximum_statistic_error": 0.0,
+    "maximum_p_value_error": 0.0,
+    "maximum_holm_error": 0.0,
+    "discrepancies": 0
+  },
+  "limitations": [
+    "Repeated partitions reuse speakers and recordings from the same corpus. Partition-level differences are not necessarily independent. Wilcoxon p-values must therefore be interpreted as exploratory evidence.",
+    "The signed-rank test assumes symmetric paired differences for its usual location-shift interpretation.",
+    "Statistical significance does not establish practical importance."
+  ],
+  "source_files_unchanged": true,
+  "input_sha256": {
+    "outputs/TASK 5/results/stage2/mismatched_results.csv": "ac2e59d1b4101942af49ac1fc059854b47daf6157d10e7438b6d661df8ec64c8",
+    "outputs/TASK 6/results/clean_baseline.csv": "952364e0e4563fe76fcc6f20cb83540c3caa26d4fc792495cfe07922ce2fece2",
+    "outputs/TASK 6/results/paired_baseline_differences.csv": "bf1dd24c4329be71c73b66a4b0c952f061d3952f2e3e77c89a7b3583e654af93",
+    "outputs/TASK 6/results/aggregated_baseline_differences.csv": "9612b6a6635f379c3e4cd334d39d58f217af9c7cc2ac6151f67657ce89ef058a"
+  },
+  "output": "outputs/TASK 6/results/statistical_significance.csv",
+  "output_sha256": "2e1771fc86418d4ec8ef3fa529e5e09ac41248ac636aef5106200f363839423c"
+}

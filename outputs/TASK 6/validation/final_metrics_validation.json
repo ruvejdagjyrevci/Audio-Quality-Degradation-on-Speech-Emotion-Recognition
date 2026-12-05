@@ -1,0 +1,355 @@
+{
+  "activities": {
+    "6.8.1": "PASSED",
+    "6.8.2": "PASSED",
+    "6.8.3": "PASSED",
+    "6.8.4": "PASSED",
+    "6.8.5": "PASSED",
+    "6.8.6": "PASSED",
+    "6.8.7": "PASSED WITH HISTORICAL LIMITATION",
+    "6.8.8": "PASSED",
+    "6.8.9": "PASSED"
+  },
+  "activity_titles": {
+    "6.8.1": "Verify statistical output completeness",
+    "6.8.2": "Verify aggregation accuracy",
+    "6.8.3": "Verify paired comparison integrity",
+    "6.8.4": "Verify statistical test integrity",
+    "6.8.5": "Verify emotion-level metrics",
+    "6.8.6": "Verify clean\u2013identity consistency",
+    "6.8.7": "Verify source-data preservation",
+    "6.8.8": "Verify reproducibility",
+    "6.8.9": "Record final validation results"
+  },
+  "aggregation": {
+    "discrepancies": 0,
+    "groups_checked": 108,
+    "maximum_absolute_difference": 3.3306690738754696e-16,
+    "statistics_checked": 864
+  },
+  "discrepancies": 0,
+  "emotions": {
+    "aggregated_confusion_cells_checked": 3888,
+    "aggregated_confusion_matrices_checked": 108,
+    "discrepancies": 0,
+    "emotion_difference_groups_checked": 624,
+    "emotion_difference_statistics_checked": 2496,
+    "emotion_groups_checked": 648,
+    "emotion_statistics_checked": 2592,
+    "maximum_confusion_error": 7.771561172376096e-16,
+    "maximum_difference_aggregation_error": 3.3306690738754696e-16,
+    "maximum_emotion_aggregation_error": 3.3306690738754696e-16,
+    "maximum_f1_reconstruction_error": 0.0,
+    "maximum_macro_delta_cross_check_error": 2.220446049250313e-16,
+    "maximum_macro_f1_cross_check_error": 2.220446049250313e-16,
+    "maximum_paired_emotion_error": 0.0,
+    "paired_emotion_differences_checked": 62400,
+    "partition_emotion_scores_checked": 64800,
+    "source_confusion_matrices_checked": 10800
+  },
+  "identity": {
+    "aggregated_confusion_cell_pairs": 144,
+    "aggregated_emotion_pairs": 24,
+    "aggregated_performance_pairs": 4,
+    "identity_difference_records": 2828,
+    "mismatches": 0,
+    "original_metric_pairs": 400
+  },
+  "limitations": [
+    "Repeated partitions reuse speakers and recordings. Statistical inference is exploratory.",
+    "Empirical percentile intervals describe partition variability, not confidence intervals for the estimated mean.",
+    "Pooled confusion counts represent repeated test observations, not unique recordings.",
+    "Wilcoxon p-value validation reuses SciPy. Rank statistics and Holm corrections are independently reconstructed.",
+    "Reproducibility is verified within the current software environment.",
+    "Git reference commit requires confirmation. Untracked files without pre-Task-6 checksums cannot be retrospectively proven unchanged throughout Task 6."
+  ],
+  "model_retraining_performed": false,
+  "numerical_tolerance": 1e-12,
+  "output_inventory": {
+    "aggregated_baseline_differences.csv": 104,
+    "aggregated_confusion_matrices.csv": 3888,
+    "aggregated_emotion_differences.csv": 624,
+    "aggregated_emotion_f1.csv": 648,
+    "clean_baseline.csv": 400,
+    "paired_baseline_differences.csv": 10400,
+    "paired_emotion_differences.csv": 62400,
+    "partition_emotion_f1.csv": 64800,
+    "performance_aggregation.csv": 108,
+    "statistical_significance.csv": 200
+  },
+  "pairing": {
+    "aggregated_groups_checked": 104,
+    "aggregated_statistics_checked": 832,
+    "discrepancies": 0,
+    "identity_mismatches": 0,
+    "identity_pairs_checked": 400,
+    "maximum_aggregated_absolute_difference": 2.220446049250313e-16,
+    "maximum_paired_absolute_difference": 0.0,
+    "paired_differences_checked": 20800,
+    "paired_records_checked": 10400,
+    "task_6_4_mean_cross_checks": 208
+  },
+  "preservation": {
+    "confusion_matrices_checked": 10800,
+    "confusion_matrix_checksum_baseline": "Task 6.7",
+    "confusion_matrix_inventory_sha256": "8f6b7786a210fb3b78fe3d75e1a458cc20cc2041567a576e32ef44a769817832",
+    "files_without_pre_task6_checksum": 10909,
+    "git_reference_description": "TASK 5 - Classification, Model Tuning and Mismatched Evaluation",
+    "historical_checksum_files_checked": 7,
+    "historical_checksums": {
+      "outputs/TASK 5/results/stage2/mismatched_results.csv": "ac2e59d1b4101942af49ac1fc059854b47daf6157d10e7438b6d661df8ec64c8",
+      "outputs/TASK 5/results/stage2_evaluation_schedule.csv": "a815ad73571cc264ddf10c642475fd73d3f5c5195c5731c5d36bfb3639383063",
+      "outputs/TASK 5/results/stage2_model_fit_schedule.csv": "bb0e138fc7dd33fd587fce854e62f513fbf3e5f4d598cccfcec45312b17fea10",
+      "outputs/TASK 5/selection/stage1_configuration_ranking.csv": "4765f06e241b62a038e23dc9dc195c6f64706d78671528a4d0959c984b0f6dfa",
+      "outputs/TASK 5/selection/stage1_search_plan.csv": "83293b8a4b1918763ee57a3b8a926ff1a63615941e2b9ba4be5ad08345acd1fd",
+      "outputs/TASK 5/selection/stage1_selection_report.json": "314f8315ae2ea2ca4e4483e177c5589be506925f1bfc23d53c54ee36c7716aa3",
+      "outputs/TASK 5/selection/stage1_validation_results.csv": "6eff419c992e863849b03df12c96ec6fd947446cb2e659f6c7105cf467a08b3a"
+    },
+    "historical_preservation_fully_proven": false,
+    "limitation": "Git reference commit requires confirmation. Untracked files without pre-Task-6 checksums cannot be retrospectively proven unchanged throughout Task 6.",
+    "other_files_without_pre_task6_checksum": [
+      "outputs/TASK 5/documentation/project_structure.md",
+      "outputs/TASK 5/results/preprocessing/p000.joblib",
+      "outputs/TASK 5/results/preprocessing/p001.joblib",
+      "outputs/TASK 5/results/preprocessing/p002.joblib",
+      "outputs/TASK 5/results/preprocessing/p003.joblib",
+      "outputs/TASK 5/results/preprocessing/p004.joblib",
+      "outputs/TASK 5/results/preprocessing/p005.joblib",
+      "outputs/TASK 5/results/preprocessing/p006.joblib",
+      "outputs/TASK 5/results/preprocessing/p007.joblib",
+      "outputs/TASK 5/results/preprocessing/p008.joblib",
+      "outputs/TASK 5/results/preprocessing/p009.joblib",
+      "outputs/TASK 5/results/preprocessing/p010.joblib",
+      "outputs/TASK 5/results/preprocessing/p011.joblib",
+      "outputs/TASK 5/results/preprocessing/p012.joblib",
+      "outputs/TASK 5/results/preprocessing/p013.joblib",
+      "outputs/TASK 5/results/preprocessing/p014.joblib",
+      "outputs/TASK 5/results/preprocessing/p015.joblib",
+      "outputs/TASK 5/results/preprocessing/p016.joblib",
+      "outputs/TASK 5/results/preprocessing/p017.joblib",
+      "outputs/TASK 5/results/preprocessing/p018.joblib",
+      "outputs/TASK 5/results/preprocessing/p019.joblib",
+      "outputs/TASK 5/results/preprocessing/p020.joblib",
+      "outputs/TASK 5/results/preprocessing/p021.joblib",
+      "outputs/TASK 5/results/preprocessing/p022.joblib",
+      "outputs/TASK 5/results/preprocessing/p023.joblib",
+      "outputs/TASK 5/results/preprocessing/p024.joblib",
+      "outputs/TASK 5/results/preprocessing/p025.joblib",
+      "outputs/TASK 5/results/preprocessing/p026.joblib",
+      "outputs/TASK 5/results/preprocessing/p027.joblib",
+      "outputs/TASK 5/results/preprocessing/p028.joblib",
+      "outputs/TASK 5/results/preprocessing/p029.joblib",
+      "outputs/TASK 5/results/preprocessing/p030.joblib",
+      "outputs/TASK 5/results/preprocessing/p031.joblib",
+      "outputs/TASK 5/results/preprocessing/p032.joblib",
+      "outputs/TASK 5/results/preprocessing/p033.joblib",
+      "outputs/TASK 5/results/preprocessing/p034.joblib",
+      "outputs/TASK 5/results/preprocessing/p035.joblib",
+      "outputs/TASK 5/results/preprocessing/p036.joblib",
+      "outputs/TASK 5/results/preprocessing/p037.joblib",
+      "outputs/TASK 5/results/preprocessing/p038.joblib",
+      "outputs/TASK 5/results/preprocessing/p039.joblib",
+      "outputs/TASK 5/results/preprocessing/p040.joblib",
+      "outputs/TASK 5/results/preprocessing/p041.joblib",
+      "outputs/TASK 5/results/preprocessing/p042.joblib",
+      "outputs/TASK 5/results/preprocessing/p043.joblib",
+      "outputs/TASK 5/results/preprocessing/p044.joblib",
+      "outputs/TASK 5/results/preprocessing/p045.joblib",
+      "outputs/TASK 5/results/preprocessing/p046.joblib",
+      "outputs/TASK 5/results/preprocessing/p047.joblib",
+      "outputs/TASK 5/results/preprocessing/p048.joblib",
+      "outputs/TASK 5/results/preprocessing/p049.joblib",
+      "outputs/TASK 5/results/preprocessing/p050.joblib",
+      "outputs/TASK 5/results/preprocessing/p051.joblib",
+      "outputs/TASK 5/results/preprocessing/p052.joblib",
+      "outputs/TASK 5/results/preprocessing/p053.joblib",
+      "outputs/TASK 5/results/preprocessing/p054.joblib",
+      "outputs/TASK 5/results/preprocessing/p055.joblib",
+      "outputs/TASK 5/results/preprocessing/p056.joblib",
+      "outputs/TASK 5/results/preprocessing/p057.joblib",
+      "outputs/TASK 5/results/preprocessing/p058.joblib",
+      "outputs/TASK 5/results/preprocessing/p059.joblib",
+      "outputs/TASK 5/results/preprocessing/p060.joblib",
+      "outputs/TASK 5/results/preprocessing/p061.joblib",
+      "outputs/TASK 5/results/preprocessing/p062.joblib",
+      "outputs/TASK 5/results/preprocessing/p063.joblib",
+      "outputs/TASK 5/results/preprocessing/p064.joblib",
+      "outputs/TASK 5/results/preprocessing/p065.joblib",
+      "outputs/TASK 5/results/preprocessing/p066.joblib",
+      "outputs/TASK 5/results/preprocessing/p067.joblib",
+      "outputs/TASK 5/results/preprocessing/p068.joblib",
+      "outputs/TASK 5/results/preprocessing/p069.joblib",
+      "outputs/TASK 5/results/preprocessing/p070.joblib",
+      "outputs/TASK 5/results/preprocessing/p071.joblib",
+      "outputs/TASK 5/results/preprocessing/p072.joblib",
+      "outputs/TASK 5/results/preprocessing/p073.joblib",
+      "outputs/TASK 5/results/preprocessing/p074.joblib",
+      "outputs/TASK 5/results/preprocessing/p075.joblib",
+      "outputs/TASK 5/results/preprocessing/p076.joblib",
+      "outputs/TASK 5/results/preprocessing/p077.joblib",
+      "outputs/TASK 5/results/preprocessing/p078.joblib",
+      "outputs/TASK 5/results/preprocessing/p079.joblib",
+      "outputs/TASK 5/results/preprocessing/p080.joblib",
+      "outputs/TASK 5/results/preprocessing/p081.joblib",
+      "outputs/TASK 5/results/preprocessing/p082.joblib",
+      "outputs/TASK 5/results/preprocessing/p083.joblib",
+      "outputs/TASK 5/results/preprocessing/p084.joblib",
+      "outputs/TASK 5/results/preprocessing/p085.joblib",
+      "outputs/TASK 5/results/preprocessing/p086.joblib",
+      "outputs/TASK 5/results/preprocessing/p087.joblib",
+      "outputs/TASK 5/results/preprocessing/p088.joblib",
+      "outputs/TASK 5/results/preprocessing/p089.joblib",
+      "outputs/TASK 5/results/preprocessing/p090.joblib",
+      "outputs/TASK 5/results/preprocessing/p091.joblib",
+      "outputs/TASK 5/results/preprocessing/p092.joblib",
+      "outputs/TASK 5/results/preprocessing/p093.joblib",
+      "outputs/TASK 5/results/preprocessing/p094.joblib",
+      "outputs/TASK 5/results/preprocessing/p095.joblib",
+      "outputs/TASK 5/results/preprocessing/p096.joblib",
+      "outputs/TASK 5/results/preprocessing/p097.joblib",
+      "outputs/TASK 5/results/preprocessing/p098.joblib",
+      "outputs/TASK 5/results/preprocessing/p099.joblib",
+      "outputs/TASK 5/results/stage2/stage2_supervisor.log",
+      "outputs/TASK 5/selection/preprocessing/p000.joblib",
+      "outputs/TASK 5/selection/preprocessing/p001.joblib",
+      "outputs/TASK 5/selection/preprocessing/p002.joblib",
+      "outputs/TASK 5/selection/preprocessing/p003.joblib",
+      "outputs/TASK 5/selection/preprocessing/p004.joblib",
+      "outputs/TASK 5/selection/stage1_documentation_source.txt",
+      "outputs/TASK 5/selection/stage1_supervisor.log"
+    ],
+    "protected_files_checked_before_and_after": 11069,
+    "protected_files_unchanged_during_final_validation": true,
+    "protected_inventory_sha256": "479242765e4775a15ae57ad2e0fe0986f783a376bc65e80b3b4fb19fdf5f97e5",
+    "task5_git_reference_commit": "316255606cf849da83d09ac2a7e67a4c9455bc89",
+    "tracked_git_content_differences": 0,
+    "tracked_task5_files_checked": 41
+  },
+  "reproducibility": {
+    "dataset_comparisons": {
+      "aggregated_baseline_differences.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "9612b6a6635f379c3e4cd334d39d58f217af9c7cc2ac6151f67657ce89ef058a",
+        "reproduced_sha256": "9612b6a6635f379c3e4cd334d39d58f217af9c7cc2ac6151f67657ce89ef058a"
+      },
+      "aggregated_confusion_matrices.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "745847ff91523d6f82c3a123ea101c750e8dceeb8aa3e5391792c2a128c2b2e5",
+        "reproduced_sha256": "745847ff91523d6f82c3a123ea101c750e8dceeb8aa3e5391792c2a128c2b2e5"
+      },
+      "aggregated_emotion_differences.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "a228a23fe765b148151f4a611af36416938360b40781c09f75a5eb4f3e70b578",
+        "reproduced_sha256": "a228a23fe765b148151f4a611af36416938360b40781c09f75a5eb4f3e70b578"
+      },
+      "aggregated_emotion_f1.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "790ff26b3d35580c3198c388b77cea7768b57efbf55fad57933f26a3f2d37a29",
+        "reproduced_sha256": "790ff26b3d35580c3198c388b77cea7768b57efbf55fad57933f26a3f2d37a29"
+      },
+      "clean_baseline.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "952364e0e4563fe76fcc6f20cb83540c3caa26d4fc792495cfe07922ce2fece2",
+        "reproduced_sha256": "952364e0e4563fe76fcc6f20cb83540c3caa26d4fc792495cfe07922ce2fece2"
+      },
+      "paired_baseline_differences.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "bf1dd24c4329be71c73b66a4b0c952f061d3952f2e3e77c89a7b3583e654af93",
+        "reproduced_sha256": "bf1dd24c4329be71c73b66a4b0c952f061d3952f2e3e77c89a7b3583e654af93"
+      },
+      "paired_emotion_differences.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "c8ffd654ed30f6f8e22e6331b244c9e3807d5217463b0c2267afafa642e3d610",
+        "reproduced_sha256": "c8ffd654ed30f6f8e22e6331b244c9e3807d5217463b0c2267afafa642e3d610"
+      },
+      "partition_emotion_f1.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "e5905005642494756d732ad25f6820802b75b6eaf53aba71e325e50a82f47f5b",
+        "reproduced_sha256": "e5905005642494756d732ad25f6820802b75b6eaf53aba71e325e50a82f47f5b"
+      },
+      "performance_aggregation.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "452e260271b5e6edef24857ca09e4a87ad74ffab87a846357520e01563b06828",
+        "reproduced_sha256": "452e260271b5e6edef24857ca09e4a87ad74ffab87a846357520e01563b06828"
+      },
+      "statistical_significance.csv": {
+        "byte_identical": true,
+        "numerically_equivalent": true,
+        "original_sha256": "2e1771fc86418d4ec8ef3fa529e5e09ac41248ac636aef5106200f363839423c",
+        "reproduced_sha256": "2e1771fc86418d4ec8ef3fa529e5e09ac41248ac636aef5106200f363839423c"
+      }
+    },
+    "datasets_byte_identical": 10,
+    "datasets_numerically_equivalent": 10,
+    "report_comparisons": {
+      "6.4": {
+        "byte_identical": true,
+        "status": "PASSED"
+      },
+      "6.5": {
+        "byte_identical": true,
+        "status": "PASSED"
+      },
+      "6.6": {
+        "byte_identical": true,
+        "status": "PASSED"
+      },
+      "6.7": {
+        "byte_identical": true,
+        "status": "PASSED"
+      }
+    },
+    "scripts_reproduced": 4,
+    "temporary_workspace_removed": true,
+    "verification_reports_byte_identical": 4,
+    "verification_reports_reproduced": 4,
+    "warnings": [
+      {
+        "script": "t6_02_baseline_differences.py",
+        "warning_output": "C:\\Users\\ruvej\\AppData\\Local\\Temp\\task6_reproduction_c6ylh40s\\scripts\\TASK 6\\t6_02_baseline_differences.py:355: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.\n  source_lookup = df.set_index(\nC:\\Users\\ruvej\\AppData\\Local\\Temp\\task6_reproduction_c6ylh40s\\scripts\\TASK 6\\t6_02_baseline_differences.py:359: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.\n  baseline_lookup = expected_baseline.set_index(\nC:\\Users\\ruvej\\AppData\\Local\\Temp\\task6_reproduction_c6ylh40s\\scripts\\TASK 6\\t6_02_baseline_differences.py:467: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.\n  ).set_index(GROUP_KEYS, verify_integrity=True)"
+      }
+    ]
+  },
+  "resolved_warnings": [
+    {
+      "issue": "Initial pandas verification command error",
+      "status": "Corrected",
+      "task": "6.3"
+    },
+    {
+      "future_compatibility_fix": "Pending",
+      "issue": "Pandas4Warning",
+      "numerical_impact": "None identified",
+      "occurrences": 3,
+      "task": "6.5"
+    }
+  ],
+  "source_evaluation_records": 10800,
+  "statistics": {
+    "all_zero_edge_case": "PASSED",
+    "discrepancies": 0,
+    "edge_cases_checked": 3,
+    "holm_adjustments_checked": 400,
+    "maximum_holm_error": 0.0,
+    "maximum_p_value_error": 0.0,
+    "maximum_statistic_error": 0.0,
+    "one_direction_edge_case": "PASSED",
+    "primary_tests_checked": 100,
+    "secondary_tests_checked": 100,
+    "statistical_settings_checked": 16,
+    "statistical_tests_checked": 200,
+    "tied_rank_edge_case": "PASSED"
+  },
+  "status": "PASSED_WITH_LIMITATION",
+  "task": "6.8",
+  "total_output_rows": 143572
+}

@@ -65,7 +65,7 @@ Expected location: `data/CREMA-D/AudioWAV/` containing 7,442 `.wav` files.
 
 ## Structure
 
-The layout below preserves the existing Task 1–4 project inventory and adds Task 5. Task 4 contains **16 Python scripts**, and Task 5 contains **24 Python scripts**. The complete script inventories and artifact details are documented in `outputs/TASK 4/documentation/xlsr_300m/project_structure.md` and `outputs/TASK 5/documentation/project_structure.md`. The listed Task 4 files are its core extraction and storage modules; repeated Task 5 partition directories are abbreviated.
+The layout below preserves the existing Task 1–5 project inventory and adds Task 6. Task 4 contains **16 Python scripts**, Task 5 contains **24 Python scripts**, and Task 6 uses **five consolidated statistical processing and validation scripts**. The detailed script inventories and artifact descriptions are documented in `outputs/TASK 4/documentation/xlsr_300m/project_structure.md`, `outputs/TASK 5/documentation/project_structure.md`, and `outputs/TASK 6/documentation/project_structure.md`. The listed Task 4 files are its core extraction and storage modules; repeated Task 5 partition directories are abbreviated. The tree includes local artifacts that are excluded from Git.
 
 ```text
 Audio-Quality-Degradation-on-Speech-Emotion-Recognition/
@@ -106,38 +106,47 @@ Audio-Quality-Degradation-on-Speech-Emotion-Recognition/
 │   │   ├── t4_05_temporal_pooling.py
 │   │   ├── t4_03_xlsr_inference.py
 │   │   └── ...                            # Additional Task 4 supporting scripts
-│   └── TASK 5/                            # 24 Python scripts total
-│       ├── t5_01_partition_loader.py
-│       ├── t5_02_feature_loader.py
-│       ├── t5_03_mismatched_data.py
-│       ├── t5_04_standard_scaler.py
-│       ├── t5_05_pca.py
-│       ├── t5_06_classifier_factory.py
-│       ├── t5_07_mlp_early_stopping.py
-│       ├── t5_08_result_recorder.py
-│       ├── t5_09_pipeline_validation.py
-│       ├── t5_10_stage1_search_plan.py
-│       ├── t5_11_stage1_recorder.py
-│       ├── t5_12_stage1_preprocessing.py
-│       ├── t5_13_stage1_training_worker.py
-│       ├── t5_14_stage1_search.py
-│       ├── t5_15_stage1_auto_runner.py
-│       ├── t5_16_stage1_trial.py
-│       ├── t5_17_stage1_supervisor.py
-│       ├── t5_18_stage1_selection.py
-│       ├── t5_19_stage1_export.py
-│       ├── t5_20_stage2_schedule.py
-│       ├── t5_21_stage2_preprocessing.py
-│       ├── t5_22_stage2_training.py
-│       ├── t5_23_stage2_runner.py
-│       └── t5_24_stage2_validation.py
+│   ├── TASK 5/                            # 24 Python scripts total
+│   │   ├── t5_01_partition_loader.py
+│   │   ├── t5_02_feature_loader.py
+│   │   ├── t5_03_mismatched_data.py
+│   │   ├── t5_04_standard_scaler.py
+│   │   ├── t5_05_pca.py
+│   │   ├── t5_06_classifier_factory.py
+│   │   ├── t5_07_mlp_early_stopping.py
+│   │   ├── t5_08_result_recorder.py
+│   │   ├── t5_09_pipeline_validation.py
+│   │   ├── t5_10_stage1_search_plan.py
+│   │   ├── t5_11_stage1_recorder.py
+│   │   ├── t5_12_stage1_preprocessing.py
+│   │   ├── t5_13_stage1_training_worker.py
+│   │   ├── t5_14_stage1_search.py
+│   │   ├── t5_15_stage1_auto_runner.py
+│   │   ├── t5_16_stage1_trial.py
+│   │   ├── t5_17_stage1_supervisor.py
+│   │   ├── t5_18_stage1_selection.py
+│   │   ├── t5_19_stage1_export.py
+│   │   ├── t5_20_stage2_schedule.py
+│   │   ├── t5_21_stage2_preprocessing.py
+│   │   ├── t5_22_stage2_training.py
+│   │   ├── t5_23_stage2_runner.py
+│   │   └── t5_24_stage2_validation.py
+│   └── TASK 6/                            # 5 Python scripts total
+│       ├── t6_01_performance_aggregation.py
+│       ├── t6_02_baseline_differences.py
+│       ├── t6_03_statistical_significance.py
+│       ├── t6_04_emotion_metrics.py
+│       └── t6_05_final_validation.py
 ├── pilot/
-│   └── TASK 3/
+│   ├── TASK 3/
+│   │   ├── scripts/
+│   │   │   ├── generate_g711_ulaw.py
+│   │   │   ├── pilot_g711_ulaw.py
+│   │   │   └── validate_g711_ulaw.py
+│   │   └── output/                        # Pilot audio (excluded from Git)
+│   └── TASK 6/                            # Prepared pilot directories
 │       ├── scripts/
-│       │   ├── generate_g711_ulaw.py
-│       │   ├── pilot_g711_ulaw.py
-│       │   └── validate_g711_ulaw.py
-│       └── output/                        # Pilot audio (excluded from Git)
+│       └── output/                        # Aggregation pilot runs within t6_01
 ├── outputs/
 │   ├── TASK 1/
 │   │   └── manifest.csv                   # 7,442 recording metadata entries
@@ -159,38 +168,64 @@ Audio-Quality-Degradation-on-Speech-Emotion-Recognition/
 │   │       ├── extraction_environment.md
 │   │       ├── processing_results.md
 │   │       └── project_structure.md
-│   └── TASK 5/
-│       ├── documentation/
-│       │   ├── classification_methodology.md
-│       │   ├── classification_environment.md
-│       │   ├── hyperparameter_selection.md
-│       │   ├── processing_results.md
-│       │   └── project_structure.md
-│       ├── selection/
-│       │   ├── preprocessing/             # Stage 1 preprocessing caches
-│       │   ├── stage1_search_plan.csv
-│       │   ├── stage1_search_metadata.json
-│       │   ├── stage1_validation_results.csv
-│       │   ├── stage1_configuration_ranking.csv
-│       │   ├── stage1_selection_report.json
-│       │   ├── stage1_selected_configurations.json
-│       │   └── stage1_supervisor.log
-│       ├── results/
-│       │   ├── preprocessing/             # Stage 2 preprocessing caches
-│       │   ├── stage2_model_fit_schedule.csv
-│       │   ├── stage2_evaluation_schedule.csv
-│       │   ├── stage2_schedule_report.json
-│       │   └── stage2/
-│       │       ├── mismatched_results.csv
-│       │       ├── stage2_supervisor.log
-│       │       └── confusions/           # 10,800 confusion matrices
-│       │           ├── knn/              # p000–p099
-│       │           ├── mlp/              # p000–p099
-│       │           ├── random_forest/    # p000–p099
-│       │           └── svm/              # p000–p099
-│       └── validation/
-│           ├── final_validation_summary.json
-│           └── final_validation_summary.md
+│   ├── TASK 5/
+│   │   ├── documentation/
+│   │   │   ├── classification_methodology.md
+│   │   │   ├── classification_environment.md
+│   │   │   ├── hyperparameter_selection.md
+│   │   │   ├── processing_results.md
+│   │   │   └── project_structure.md
+│   │   ├── selection/
+│   │   │   ├── preprocessing/             # Stage 1 preprocessing caches
+│   │   │   ├── stage1_search_plan.csv
+│   │   │   ├── stage1_search_metadata.json
+│   │   │   ├── stage1_validation_results.csv
+│   │   │   ├── stage1_configuration_ranking.csv
+│   │   │   ├── stage1_selection_report.json
+│   │   │   ├── stage1_selected_configurations.json
+│   │   │   └── stage1_supervisor.log
+│   │   ├── results/
+│   │   │   ├── preprocessing/             # Stage 2 preprocessing caches
+│   │   │   ├── stage2_model_fit_schedule.csv
+│   │   │   ├── stage2_evaluation_schedule.csv
+│   │   │   ├── stage2_schedule_report.json
+│   │   │   └── stage2/
+│   │   │       ├── mismatched_results.csv
+│   │   │       ├── stage2_supervisor.log
+│   │   │       └── confusions/           # 10,800 confusion matrices
+│   │   │           ├── knn/              # p000–p099
+│   │   │           ├── mlp/              # p000–p099
+│   │   │           ├── random_forest/    # p000–p099
+│   │   │           └── svm/              # p000–p099
+│   │   └── validation/
+│   │       ├── final_validation_summary.json
+│   │       └── final_validation_summary.md
+│   └── TASK 6/
+│       ├── results/                      # 10 validated CSV datasets
+│       │   ├── performance_aggregation.csv
+│       │   ├── clean_baseline.csv
+│       │   ├── paired_baseline_differences.csv
+│       │   ├── aggregated_baseline_differences.csv
+│       │   ├── statistical_significance.csv
+│       │   ├── partition_emotion_f1.csv
+│       │   ├── aggregated_emotion_f1.csv
+│       │   ├── paired_emotion_differences.csv
+│       │   ├── aggregated_emotion_differences.csv
+│       │   └── aggregated_confusion_matrices.csv
+│       ├── validation/
+│       │   ├── partition_metric_verification.md
+│       │   ├── performance_aggregation_verification.json
+│       │   ├── baseline_differences_verification.json
+│       │   ├── statistical_significance_verification.json
+│       │   ├── emotion_metrics_verification.json
+│       │   ├── final_metrics_validation.json
+│       │   └── final_metrics_validation.md
+│       └── documentation/
+│           ├── statistical_methodology.md
+│           ├── environment_information.md
+│           ├── aggregation_results.md
+│           ├── statistical_limitations.md
+│           └── project_structure.md
 ├── .gitignore
 ├── requirements.txt
 ├── LICENSE
@@ -526,6 +561,118 @@ Stage 1 and Stage 2 supervisor logs preserve execution and checkpoint evidence. 
 
 **Reproducibility boundary:** The repository cannot reproduce Task 5 from lightweight code and metadata alone. The CREMA-D inputs, frozen partitions, 27 Task 4 feature arrays, and compatible Python environment must also be available. Large generated artifacts may be omitted from GitHub and retained locally.
 
+### Task 6 — Metrics and Statistical Evaluation
+
+Task 6 converts the **10,800 validated mismatched evaluations** from Task 5 into statistical datasets for Task 7. It verifies the recorded metrics, aggregates performance across the 100 frozen partitions, calculates paired differences relative to clean speech, performs statistical significance testing, and summarizes emotion-specific F1 scores and confusion matrices. **No audio generation, feature extraction, preprocessing fitting or model retraining is required.**
+
+**1. Prerequisites and environment**
+
+Run from the repository root in the existing virtual environment. Consult `outputs/TASK 6/documentation/environment_information.md` for the recorded Python, NumPy, pandas, SciPy and scikit-learn versions, hardware and execution settings. The required calculation inputs are:
+
+```text
+outputs/TASK 2/partitions/                 # 100 frozen partition JSON files
+outputs/TASK 5/results/stage2/mismatched_results.csv
+outputs/TASK 5/results/stage2/confusions/  # 10,800 original 6 × 6 matrices
+```
+
+Final validation additionally requires the Task 5 selection artifacts and schedule metadata, `outputs/TASK 5/validation/final_validation_summary.json`, the Task 6.3 report `outputs/TASK 6/validation/partition_metric_verification.md`, and access to the Task 5 Git reference history. The recorded Task 5 reference commit is `316255606cf849da83d09ac2a7e67a4c9455bc89`. Retain the original Task 5 artifacts locally, including Git-excluded binary files, for preservation checks. Do not regenerate the frozen partitions or overwrite the Task 5 results.
+
+**2. Metric verification and statistical configuration**
+
+Task 6.3 rechecked the original accuracy, macro-F1 and per-class F1 scores against the saved confusion matrices before aggregation. All 10,800 evaluation records and 64,800 per-class scores were verified within the numerical tolerance, and all 400 clean–identity metric pairs matched exactly. The evidence is recorded in `outputs/TASK 6/validation/partition_metric_verification.md`.
+
+| Setting | Value |
+|---|---|
+| Primary metric | Macro-F1 (equal weight across the six emotion classes) |
+| Secondary metric | Accuracy |
+| Accuracy reference levels | Uniform random: 1/6 (16.67%); corpus majority class: 1,271/7,442 (17.08%) |
+| Aggregation | Equal weight per partition; 100 partitions per group |
+| Summary statistics | Arithmetic mean, sample standard deviation (`ddof=1`), empirical 2.5th and 97.5th percentiles (linear interpolation) |
+| Paired difference | Condition metric minus clean metric, paired by classifier and partition |
+| Significance test | Two-sided Wilcoxon signed-rank; `zero_method="wilcox"`, `method="auto"`, no continuity correction |
+| Test-input precision | Differences rounded to 12 decimal places for rank calculations only; all-zero convention: statistic 0, p-value 1 |
+| Significance level | 0.05 |
+| Multiple comparisons | Holm correction within each classifier's 25 codec comparisons, plus global Holm correction across 100 comparisons per metric |
+| Emotion order | ANG, DIS, FEA, HAP, NEU, SAD |
+| Numerical acceptance tolerance | 1e-12 |
+
+The chance-level references apply to accuracy, not macro-F1. Negative paired differences indicate deterioration; positive differences indicate improvement. Scores and differences remain on their original scale (multiply differences by 100 for percentage points). Clean and identity are retained as controls, but both are excluded from the substantive codec significance tests. Macro-F1 and accuracy are separate testing families, yielding 100 primary and 100 secondary tests.
+
+**3. Generate statistical outputs**
+
+For an intentional regeneration of the Task 6 statistical datasets, execute the four processing scripts in order:
+
+```powershell
+python "scripts/TASK 6/t6_01_performance_aggregation.py"
+python "scripts/TASK 6/t6_02_baseline_differences.py"
+python "scripts/TASK 6/t6_03_statistical_significance.py"
+python "scripts/TASK 6/t6_04_emotion_metrics.py"
+```
+
+The first script incorporates the lightweight aggregation pilot (five conditions, 500 existing evaluation records) before processing the complete dataset. The second calculates the paired differences and aggregates them, the third performs the Wilcoxon tests and Holm corrections, and the fourth produces emotion-level and confusion-matrix datasets. Each script verifies its inputs and saved outputs and writes a corresponding JSON verification report. The scripts write Task 6 outputs only; the original Task 5 results are read-only inputs.
+
+These commands regenerate the Task 6 datasets. If the validated datasets already exist and the objective is only to verify or reproduce them, use the final validation procedure below instead.
+
+**4. Statistical datasets**
+
+The following ten CSV files are saved in `outputs/TASK 6/results/`:
+
+| Dataset | Rows | Contents |
+|---|---:|---|
+| `performance_aggregation.csv` | 108 | Classifier–condition accuracy and macro-F1 summaries |
+| `clean_baseline.csv` | 400 | Clean reference records |
+| `paired_baseline_differences.csv` | 10,400 | Paired performance differences (10,000 codec and 400 identity comparisons) |
+| `aggregated_baseline_differences.csv` | 104 | Summaries of paired differences |
+| `statistical_significance.csv` | 200 | Wilcoxon statistics, raw p-values, adjusted p-values and significance flags |
+| `partition_emotion_f1.csv` | 64,800 | Partition-level per-class F1 and support |
+| `aggregated_emotion_f1.csv` | 648 | Emotion-level F1 summaries |
+| `paired_emotion_differences.csv` | 62,400 | Paired emotion-specific F1 differences |
+| `aggregated_emotion_differences.csv` | 624 | Summaries of emotion-specific differences |
+| `aggregated_confusion_matrices.csv` | 3,888 | Long-format cells for 108 aggregated 6 × 6 confusion matrices |
+| **Total** | **143,572** | |
+
+Confusion matrices retain pooled raw counts, pooled row-normalized fractions, and the equally weighted mean of partition-level row-normalized matrices. Rows represent true emotions and columns represent predicted emotions. Pooled counts include repeated test observations, not unique recordings. The mean partition-level F1 is not replaced by F1 calculated from pooled counts.
+
+**5. Final statistical validation and reproducibility**
+
+To validate the existing datasets without overwriting them or retraining any models:
+
+```powershell
+python "scripts/TASK 6/t6_05_final_validation.py"
+```
+
+The validation script checks completeness, aggregation accuracy, paired comparisons, statistical tests and edge cases, emotion-level metrics, clean–identity consistency and source preservation. It regenerates the four processing stages in an isolated temporary workspace, compares all ten reproduced CSV datasets against the existing results and removes the workspace. The completed execution established:
+
+- **10/10 datasets** and **143,572 rows** verified, with zero numerical discrepancies.
+- **200 statistical tests** and **400 Holm adjustments** verified; additional zero-difference and tied-rank edge cases passed.
+- **10,800 source confusion matrices** checked, with exact clean–identity consistency.
+- **10/10 CSV datasets and 4/4 calculation verification reports reproduced byte-identically** within the recorded software environment.
+- **41 Git-tracked Task 5 files** matched the reference commit; seven historical checksum checks passed.
+- **11,069 protected files** remained unchanged during final validation.
+
+The final status is **PASSED WITH HISTORICAL LIMITATION**. No source modification was detected, but 10,909 files lacked independently established pre-Task-6 checksum evidence; the confusion-matrix inventory was verified against its Task 6.7 baseline. This is a limitation of retrospective source-preservation evidence, not a detected numerical failure. The three pandas deprecation warnings from Task 6.5 were documented and had no identified numerical impact.
+
+The final validation evidence is saved in:
+
+```text
+outputs/TASK 6/validation/final_metrics_validation.json
+outputs/TASK 6/validation/final_metrics_validation.md
+```
+
+**6. Documentation and Task 7 inputs**
+
+The Task 6 documentation is maintained in `outputs/TASK 6/documentation/`:
+
+- `statistical_methodology.md` — metric definitions, aggregation, paired comparisons, statistical testing and normalization.
+- `environment_information.md` — installed software versions, hardware and execution settings.
+- `aggregation_results.md` — verified output inventory, data schemas, descriptive baseline results and statistical testing coverage.
+- `statistical_limitations.md` — limitations of inference, repeated partitions, hyperparameter selection, software compatibility and historical preservation.
+- `project_structure.md` — Task 6 script and artifact inventory.
+
+Terminal execution evidence is to be preserved in `terminal_evidence.md` during final documentation. Task 7 uses the validated statistical datasets directly; it does not need to reload or retrain classification models. Scientific interpretation, codec robustness comparisons and visualizations are reserved for Task 7.
+
+**Reproducibility boundary:** The repository distributes lightweight code, statistical datasets and validation documentation. The full statistical calculation and final validation pipeline requires the original Task 5 CSV, the 10,800 local confusion matrices, frozen partitions and the recorded software environment, plus the provenance inputs listed above for final validation. A GitHub clone alone cannot reproduce the full pipeline when excluded local artifacts are unavailable. Byte-identical reproducibility is established for the recorded environment, not guaranteed across operating systems or library versions.
+
 ## Progress
 
 | Task | Description | Status |
@@ -534,13 +681,15 @@ Stage 1 and Stage 2 supervisor logs preserve execution and checkpoint evidence. 
 | 2 | 100 speaker-disjoint partitions | Done |
 | 3 | Family B codec degradation | Done |
 | 4 | XLS-R feature extraction | Done |
-| 5 | Classification (SVM, k-NN, RF, MLP) | Done — training and validation complete; documentation/GitHub finalization ongoing |
-| 6 | Metrics and statistics | Planned |
+| 5 | Classification (SVM, k-NN, RF, MLP) | Done — training, validation and GitHub commit complete |
+| 6 | Metrics and statistics | Statistical processing and final validation complete; documentation and GitHub final review ongoing |
 | 7 | Analysis and report | Planned |
 
 ## Limitations
 
 CREMA-D is acted, studio-recorded North American English speech. All conclusions apply to that recording setting and should not be generalised to spontaneous or other-language speech without further experiments.
+
+The current experimental scope is limited to Family B codec degradation, XLS-R representations and selected clean-trained classifiers evaluated under mismatched conditions. The 100 speaker-disjoint partitions reuse speakers and recordings across partitions, so they do not represent 100 independent experimental replications. Wilcoxon p-values, including Holm-adjusted values, are therefore exploratory. Empirical percentile intervals describe partition-level variability rather than confidence intervals for the estimated mean. Hyperparameters selected on five clean-validation partitions are reused across all 100 partitions; the design is not fully nested cross-validation. See `outputs/TASK 6/documentation/statistical_limitations.md` for the complete statistical and reproducibility limitations.
 
 ## References
 
