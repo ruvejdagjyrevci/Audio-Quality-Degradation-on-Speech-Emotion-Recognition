@@ -1,0 +1,103 @@
+{
+  "activity": "5.5.1",
+  "aggregation": "mean_across_five_frozen_partitions",
+  "classifier_configurations": {
+    "MLP": 18,
+    "Random Forest": 24,
+    "SVM": 16,
+    "k-NN": 24
+  },
+  "classifier_trial_counts": {
+    "MLP": 540,
+    "Random Forest": 720,
+    "SVM": 480,
+    "k-NN": 720
+  },
+  "emotion_order": [
+    "ANG",
+    "DIS",
+    "FEA",
+    "HAP",
+    "NEU",
+    "SAD"
+  ],
+  "excluded_pilot_partition": 5,
+  "experiment_arm": "X",
+  "extractor": "xlsr_300m",
+  "mlp_max_epochs": 300,
+  "mlp_patience": 15,
+  "mlp_training_method": "partial_fit",
+  "partition_metadata": [
+    {
+      "partition": 0,
+      "seed": 1000,
+      "test_recordings": 1476,
+      "test_speakers": 18,
+      "train_recordings": 5234,
+      "train_speakers": 64,
+      "val_recordings": 732,
+      "val_speakers": 9
+    },
+    {
+      "partition": 1,
+      "seed": 1001,
+      "test_recordings": 1470,
+      "test_speakers": 18,
+      "train_recordings": 5234,
+      "train_speakers": 64,
+      "val_recordings": 738,
+      "val_speakers": 9
+    },
+    {
+      "partition": 2,
+      "seed": 1002,
+      "test_recordings": 1476,
+      "test_speakers": 18,
+      "train_recordings": 5228,
+      "train_speakers": 64,
+      "val_recordings": 738,
+      "val_speakers": 9
+    },
+    {
+      "partition": 3,
+      "seed": 1003,
+      "test_recordings": 1470,
+      "test_speakers": 18,
+      "train_recordings": 5235,
+      "train_speakers": 64,
+      "val_recordings": 737,
+      "val_speakers": 9
+    },
+    {
+      "partition": 4,
+      "seed": 1004,
+      "test_recordings": 1476,
+      "test_speakers": 18,
+      "train_recordings": 5228,
+      "train_speakers": 64,
+      "val_recordings": 738,
+      "val_speakers": 9
+    }
+  ],
+  "pca_dimensions": [
+    null,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "selection_metric": "clean_validation_macro_f1",
+  "selection_partitions": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_data_used_for_selection": false,
+  "total_hyperparameter_configurations": 82,
+  "total_search_trials": 2460,
+  "training_condition": "clean",
+  "validation_condition": "clean"
+}

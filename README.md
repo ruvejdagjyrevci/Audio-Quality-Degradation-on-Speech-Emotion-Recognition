@@ -65,7 +65,7 @@ Expected location: `data/CREMA-D/AudioWAV/` containing 7,442 `.wav` files.
 
 ## Structure
 
-The layout below summarizes the dataset, extraction code and outputs. Task 4 contains **16 Python scripts**; the complete script inventory is recorded in `outputs/TASK 4/documentation/xlsr_300m/project_structure.md`. The listed Task 4 files are the core extraction and storage modules.
+The layout below preserves the existing Task 1–4 project inventory and adds Task 5. Task 4 contains **16 Python scripts**, and Task 5 contains **24 Python scripts**. The complete script inventories and artifact details are documented in `outputs/TASK 4/documentation/xlsr_300m/project_structure.md` and `outputs/TASK 5/documentation/project_structure.md`. The listed Task 4 files are its core extraction and storage modules; repeated Task 5 partition directories are abbreviated.
 
 ```text
 Audio-Quality-Degradation-on-Speech-Emotion-Recognition/
@@ -93,19 +93,44 @@ Audio-Quality-Degradation-on-Speech-Emotion-Recognition/
 │   │   ├── generate_identity.py
 │   │   ├── generate_identity_batch.py
 │   │   └── generate_family_b.py
-│   └── TASK 4/                            # 16 Python scripts total
-│       ├── t4_02_audio_loading.py
-│       ├── t4_10_extract_full_clean.py
-│       ├── t4_13_extract_full_identity.py
-│       ├── t4_16_extract_full_family_b.py
-│       ├── t4_09_family_b_processing.py
-│       ├── t4_06_feature_storage.py
-│       ├── t4_04_layer_selection.py
-│       ├── t4_08_metadata_recording.py
-│       ├── t4_07_reproducible_processing.py
-│       ├── t4_05_temporal_pooling.py
-│       ├── t4_03_xlsr_inference.py
-│       └── ...                            # Additional Task 4 supporting scripts
+│   ├── TASK 4/                            # 16 Python scripts total
+│   │   ├── t4_02_audio_loading.py
+│   │   ├── t4_10_extract_full_clean.py
+│   │   ├── t4_13_extract_full_identity.py
+│   │   ├── t4_16_extract_full_family_b.py
+│   │   ├── t4_09_family_b_processing.py
+│   │   ├── t4_06_feature_storage.py
+│   │   ├── t4_04_layer_selection.py
+│   │   ├── t4_08_metadata_recording.py
+│   │   ├── t4_07_reproducible_processing.py
+│   │   ├── t4_05_temporal_pooling.py
+│   │   ├── t4_03_xlsr_inference.py
+│   │   └── ...                            # Additional Task 4 supporting scripts
+│   └── TASK 5/                            # 24 Python scripts total
+│       ├── t5_01_partition_loader.py
+│       ├── t5_02_feature_loader.py
+│       ├── t5_03_mismatched_data.py
+│       ├── t5_04_standard_scaler.py
+│       ├── t5_05_pca.py
+│       ├── t5_06_classifier_factory.py
+│       ├── t5_07_mlp_early_stopping.py
+│       ├── t5_08_result_recorder.py
+│       ├── t5_09_pipeline_validation.py
+│       ├── t5_10_stage1_search_plan.py
+│       ├── t5_11_stage1_recorder.py
+│       ├── t5_12_stage1_preprocessing.py
+│       ├── t5_13_stage1_training_worker.py
+│       ├── t5_14_stage1_search.py
+│       ├── t5_15_stage1_auto_runner.py
+│       ├── t5_16_stage1_trial.py
+│       ├── t5_17_stage1_supervisor.py
+│       ├── t5_18_stage1_selection.py
+│       ├── t5_19_stage1_export.py
+│       ├── t5_20_stage2_schedule.py
+│       ├── t5_21_stage2_preprocessing.py
+│       ├── t5_22_stage2_training.py
+│       ├── t5_23_stage2_runner.py
+│       └── t5_24_stage2_validation.py
 ├── pilot/
 │   └── TASK 3/
 │       ├── scripts/
@@ -122,18 +147,50 @@ Audio-Quality-Degradation-on-Speech-Emotion-Recognition/
 │   │   ├── environment_versions.txt
 │   │   ├── family_b_processing_record.txt
 │   │   └── identity_generation.log
-│   └── TASK 4/
-│       ├── metadata/xlsr_300m/
-│       │   ├── clean.json
-│       │   ├── identity.json
-│       │   └── family_b/                  # 25 condition-specific JSON files
-│       ├── validation/xlsr_300m/
-│       │   └── final_validation_summary.md
-│       └── documentation/xlsr_300m/
-│           ├── extraction_methodology.md
-│           ├── extraction_environment.md
-│           ├── processing_results.md
-│           └── project_structure.md
+│   ├── TASK 4/
+│   │   ├── metadata/xlsr_300m/
+│   │   │   ├── clean.json
+│   │   │   ├── identity.json
+│   │   │   └── family_b/                  # 25 condition-specific JSON files
+│   │   ├── validation/xlsr_300m/
+│   │   │   └── final_validation_summary.md
+│   │   └── documentation/xlsr_300m/
+│   │       ├── extraction_methodology.md
+│   │       ├── extraction_environment.md
+│   │       ├── processing_results.md
+│   │       └── project_structure.md
+│   └── TASK 5/
+│       ├── documentation/
+│       │   ├── classification_methodology.md
+│       │   ├── classification_environment.md
+│       │   ├── hyperparameter_selection.md
+│       │   ├── processing_results.md
+│       │   └── project_structure.md
+│       ├── selection/
+│       │   ├── preprocessing/             # Stage 1 preprocessing caches
+│       │   ├── stage1_search_plan.csv
+│       │   ├── stage1_search_metadata.json
+│       │   ├── stage1_validation_results.csv
+│       │   ├── stage1_configuration_ranking.csv
+│       │   ├── stage1_selection_report.json
+│       │   ├── stage1_selected_configurations.json
+│       │   └── stage1_supervisor.log
+│       ├── results/
+│       │   ├── preprocessing/             # Stage 2 preprocessing caches
+│       │   ├── stage2_model_fit_schedule.csv
+│       │   ├── stage2_evaluation_schedule.csv
+│       │   ├── stage2_schedule_report.json
+│       │   └── stage2/
+│       │       ├── mismatched_results.csv
+│       │       ├── stage2_supervisor.log
+│       │       └── confusions/           # 10,800 confusion matrices
+│       │           ├── knn/              # p000–p099
+│       │           ├── mlp/              # p000–p099
+│       │           ├── random_forest/    # p000–p099
+│       │           └── svm/              # p000–p099
+│       └── validation/
+│           ├── final_validation_summary.json
+│           └── final_validation_summary.md
 ├── .gitignore
 ├── requirements.txt
 ├── LICENSE
@@ -383,6 +440,92 @@ Additional documentation:
 - `outputs/TASK 4/documentation/xlsr_300m/processing_results.md` — completed conditions, counts and processing observations.
 - `outputs/TASK 4/documentation/xlsr_300m/project_structure.md` — complete verified inventory of Task 4 source and output locations.
 
+### Task 5 — Classification and Mismatched Evaluation
+
+Task 5 trains and evaluates four scikit-learn classifier families on the 2,048-dimensional XLS-R features generated in Task 4. Models are trained on **clean speech only**, with StandardScaler and optional PCA fitted only on each partition's training data. Evaluation uses the existing 100 frozen speaker-disjoint partitions and 27 conditions: clean, identity, and 25 Family B codecs.
+
+**1. Prerequisites and environment**
+
+Run from the repository root in an activated virtual environment. Confirm that the Task 1 manifest, the committed Task 2 partitions, and **all 27 Task 4 XLS-R feature arrays** exist before executing the classification pipeline:
+
+```text
+data/features/xlsr_300m/clean.npy
+data/features/xlsr_300m/identity.npy
+data/features/xlsr_300m/family_b/<condition_id>.npy
+outputs/TASK 2/partitions/
+```
+
+Each feature array must contain 7,442 rows in the canonical manifest order and 2,048 columns. The experiment was completed on Windows 11 with Python 3.14.7 and scikit-learn 1.9.1; the full recorded environment and other dependencies are in `outputs/TASK 5/documentation/classification_environment.md`. Verify dependency compatibility with that record rather than assuming a fresh `requirements.txt` installation reproduces the exact original environment.
+
+**2. Stage 1 — Hyperparameter search and selection**
+
+The frozen search includes 82 hyperparameter combinations and six PCA choices (`None`, 16, 32, 64, 128, 256). Across five selection partitions (`p000`–`p004`), this yields **2,460 validation trials**. Configurations are ranked by **mean clean-validation macro-F1**; test data is never used for selection.
+
+The completed search, its ranking, and four selected configurations are already saved in `outputs/TASK 5/selection/`. **Do not rerun this CPU-intensive search merely to verify the existing results.** For a fresh reproduction after verifying the prerequisites, the relevant execution and selection entry points are:
+
+```powershell
+python -u "scripts/TASK 5/t5_17_stage1_supervisor.py" --workers 4 --timeout-seconds 14400 --retry-timeout-seconds 14400
+python "scripts/TASK 5/t5_18_stage1_selection.py" --action select
+python "scripts/TASK 5/t5_19_stage1_export.py" --action export
+```
+
+The supervisor supports checkpoint-based continuation and preserves completed trial results. The final selected configurations are saved in `outputs/TASK 5/selection/stage1_selected_configurations.json`. See `outputs/TASK 5/documentation/hyperparameter_selection.md` for the complete search grid and results. Long-running linear SVM candidates previously required extended timeouts; the command above is for intentional full reproduction only.
+
+**3. Stage 2 — Full mismatched evaluation**
+
+The frozen schedule contains **400 fitted models** (four classifiers × 100 partitions) and **10,800 evaluations** (400 models × 27 conditions). The selected hyperparameters are reused across all 100 partitions rather than independently retuned for each partition.
+
+To inspect existing Stage 2 inputs without starting training, use the validation interfaces:
+
+```powershell
+python "scripts/TASK 5/t5_20_stage2_schedule.py" --action validate-inputs
+python "scripts/TASK 5/t5_21_stage2_preprocessing.py" --action validate-interface
+```
+
+For a **fresh, intentional execution** with the prerequisite artifacts in place, build the frozen schedule and run the checkpoint-aware supervisor:
+
+```powershell
+python "scripts/TASK 5/t5_20_stage2_schedule.py" --action build
+python -u "scripts/TASK 5/t5_23_stage2_runner.py" --action run --workers 4 --timeout-seconds 7200
+```
+
+The runner continues from saved evaluations; it must not be used unnecessarily on a validated, completed experiment. Its completed outputs are `outputs/TASK 5/results/stage2/mismatched_results.csv` and the condition-level confusion matrices beneath `outputs/TASK 5/results/stage2/confusions/`.
+
+**4. Final validation**
+
+To repeat the full Task 5.7 validation, including the four representative model reproducibility checks on partition `p037`:
+
+```powershell
+python "scripts/TASK 5/t5_24_stage2_validation.py"
+```
+
+This full validation **re-trains four representative models** as an integrity check. To run the validation without that retraining step:
+
+```powershell
+python "scripts/TASK 5/t5_24_stage2_validation.py" --skip-reproducibility
+```
+
+The saved final validation report recorded **9/9 checks passed**, **10,800/10,800 evaluations**, **10,800 confusion matrices**, and **zero unresolved failed models**. The report is available at:
+
+```text
+outputs/TASK 5/validation/final_validation_summary.md
+outputs/TASK 5/validation/final_validation_summary.json
+```
+
+**5. Documentation and processing records**
+
+The Task 5 documentation is maintained in `outputs/TASK 5/documentation/`:
+
+- `classification_methodology.md` — mismatched protocol, preprocessing isolation, and model evaluation.
+- `classification_environment.md` — recorded hardware, versions, and execution settings.
+- `hyperparameter_selection.md` — search grids, five-partition selection results, and PCA explained variance.
+- `processing_results.md` — completed trial counts, fitting times, timeouts, and recovery evidence.
+- `project_structure.md` — complete Task 5 script and output inventory.
+
+Stage 1 and Stage 2 supervisor logs preserve execution and checkpoint evidence. The reported fitting-time totals are **59.39 accumulated hours** for the Stage 1 search and **9.92 accumulated hours** for Stage 2; these sums are not wall-clock elapsed time because execution was parallelized and interrupted/resumed.
+
+**Reproducibility boundary:** The repository cannot reproduce Task 5 from lightweight code and metadata alone. The CREMA-D inputs, frozen partitions, 27 Task 4 feature arrays, and compatible Python environment must also be available. Large generated artifacts may be omitted from GitHub and retained locally.
+
 ## Progress
 
 | Task | Description | Status |
@@ -390,8 +533,8 @@ Additional documentation:
 | 1 | Dataset and manifest | Done |
 | 2 | 100 speaker-disjoint partitions | Done |
 | 3 | Family B codec degradation | Done |
-| 4 | XLS-R feature extraction | Ongoing |
-| 5 | Classification (SVM, k-NN, RF, MLP) | Planned |
+| 4 | XLS-R feature extraction | Done |
+| 5 | Classification (SVM, k-NN, RF, MLP) | Done — training and validation complete; documentation/GitHub finalization ongoing |
 | 6 | Metrics and statistics | Planned |
 | 7 | Analysis and report | Planned |
 

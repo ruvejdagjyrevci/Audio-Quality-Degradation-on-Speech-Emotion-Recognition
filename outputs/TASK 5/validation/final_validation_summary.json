@@ -1,0 +1,45 @@
+{
+  "activity": "5.7",
+  "status": "PASSED",
+  "validated_at": "2026-12-05T18:24:37+00:00",
+  "results_file": "outputs\\TASK 5\\results\\stage2\\mismatched_results.csv",
+  "results_sha256": "ac2e59d1b4101942af49ac1fc059854b47daf6157d10e7438b6d661df8ec64c8",
+  "checks": {
+    "5.7.1 Output completeness": {
+      "passed": true,
+      "detail": "10800/10800 rows, 400/400 models, 10800 confusion matrices, 0 missing"
+    },
+    "5.7.2 Result uniqueness": {
+      "passed": true,
+      "detail": "0 duplicates, 0 missing, 0 unscheduled, arm/extractor labels valid"
+    },
+    "5.7.3 Partition and label alignment": {
+      "passed": true,
+      "detail": "0 matrices with incorrect class support, 0 models with incorrect test size"
+    },
+    "5.7.4 Preprocessing isolation": {
+      "passed": true,
+      "detail": "100/100 partitions verified"
+    },
+    "5.7.5 Configuration consistency": {
+      "passed": true,
+      "detail": "0 rows deviate from the selected configuration, 0 models with inconsistent fit records"
+    },
+    "5.7.6 Numerical and metric integrity": {
+      "passed": true,
+      "detail": "10800/10800 rows reproduce from their matrices"
+    },
+    "5.7.7 Clean-identity consistency": {
+      "passed": true,
+      "detail": "400/400 models with identical clean and identity results"
+    },
+    "5.7.8a Recovery": {
+      "passed": true,
+      "detail": "10800 keys recovered twice, 0 temporary files, results file unchanged"
+    },
+    "5.7.8b Reproducibility": {
+      "passed": true,
+      "detail": "4/4 retrained models (p037) reproduce exactly"
+    }
+  }
+}

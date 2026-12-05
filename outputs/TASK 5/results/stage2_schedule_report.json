@@ -1,0 +1,30 @@
+{
+  "activity": "5.6.1",
+  "classifier_count": 4,
+  "condition_count": 27,
+  "evaluation_count": 10800,
+  "evaluation_schedule": "outputs\\TASK 5\\results\\stage2_evaluation_schedule.csv",
+  "evaluation_schedule_sha256": "a815ad73571cc264ddf10c642475fd73d3f5c5195c5731c5d36bfb3639383063",
+  "experiment_arm": "mismatched_only",
+  "model_fit_count": 400,
+  "model_schedule": "outputs\\TASK 5\\results\\stage2_model_fit_schedule.csv",
+  "model_schedule_sha256": "bb0e138fc7dd33fd587fce854e62f513fbf3e5f4d598cccfcec45312b17fea10",
+  "model_training_performed": false,
+  "partition_count": 100,
+  "result_arm_label": "X",
+  "selection_sha256": "af22b4c1749638058869ce93f3133ed96da014e82b826983ef7897d450bc81bf",
+  "selection_source": "outputs\\TASK 5\\selection\\stage1_selected_configurations.json",
+  "severity_notes": {
+    "clean": "control; no severity",
+    "g711_alaw": "standardized nominal bitrate (64 kbit/s)",
+    "g711_ulaw": "standardized nominal bitrate (64 kbit/s)",
+    "gsm_fr": "standardized nominal bitrate (13 kbit/s)",
+    "identity": "control; no severity",
+    "speex_nb": "no configured bitrate; severity left empty"
+  },
+  "severity_unit": "kbit/s",
+  "status": "PASSED",
+  "test_evaluation_performed": false,
+  "training_condition": "clean",
+  "validation_condition": "clean"
+}

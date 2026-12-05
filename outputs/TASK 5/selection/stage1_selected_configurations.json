@@ -1,0 +1,76 @@
+{
+  "activity": "5.5.8",
+  "classifier_count": 4,
+  "classifiers": {
+    "MLP": {
+      "hyperparameters": {
+        "alpha": 0.001,
+        "hidden_layer_sizes": [
+          512
+        ],
+        "learning_rate_init": 0.0003
+      },
+      "model_class": "MLPClassifier",
+      "pca_dim": null,
+      "random_state": 42,
+      "selection_mean_val_accuracy": 0.780337498650472,
+      "selection_mean_val_macro_f1": 0.7819668729186888
+    },
+    "Random Forest": {
+      "hyperparameters": {
+        "class_weight": "balanced_subsample",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 500
+      },
+      "model_class": "RandomForestClassifier",
+      "pca_dim": 256,
+      "random_state": 42,
+      "selection_mean_val_accuracy": 0.6964563669481703,
+      "selection_mean_val_macro_f1": 0.6940426283298574
+    },
+    "SVM": {
+      "hyperparameters": {
+        "C": 10,
+        "class_weight": "balanced",
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "model_class": "SVC",
+      "pca_dim": null,
+      "random_state": 42,
+      "selection_mean_val_accuracy": 0.771388127999215,
+      "selection_mean_val_macro_f1": 0.7733661550661429
+    },
+    "k-NN": {
+      "hyperparameters": {
+        "metric": "euclidean",
+        "n_neighbors": 21,
+        "weights": "distance"
+      },
+      "model_class": "KNeighborsClassifier",
+      "pca_dim": 64,
+      "random_state": 42,
+      "selection_mean_val_accuracy": 0.6364467751268255,
+      "selection_mean_val_macro_f1": 0.6256943058452774
+    }
+  },
+  "experiment_arm": "mismatched_only",
+  "schema_version": 1,
+  "selection_metric": "mean_clean_validation_macro_f1",
+  "selection_partitions": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection_report_sha256": "314f8315ae2ea2ca4e4483e177c5589be506925f1bfc23d53c54ee36c7716aa3",
+  "source_activity": "5.5.7",
+  "stage1_trials_verified": 2460,
+  "status": "PASSED",
+  "test_data_used_for_selection": false,
+  "training_condition": "clean",
+  "validation_condition": "clean"
+}

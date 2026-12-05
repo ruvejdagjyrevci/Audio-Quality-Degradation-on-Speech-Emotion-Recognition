@@ -33,3 +33,6 @@ pilot/**/output/
 
 # 7. Processing logs are excluded
 *.log
+
+# 8. Cached models and fitted preprocessing are excluded
+*.joblib
