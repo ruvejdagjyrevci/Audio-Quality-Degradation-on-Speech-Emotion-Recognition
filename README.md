@@ -681,9 +681,9 @@ Terminal execution evidence is to be preserved in `terminal_evidence.md` during 
 | 2 | 100 speaker-disjoint partitions | Done |
 | 3 | Family B codec degradation | Done |
 | 4 | XLS-R feature extraction | Done |
-| 5 | Classification (SVM, k-NN, RF, MLP) | Done — training, validation and GitHub commit complete |
-| 6 | Metrics and statistics | Statistical processing and final validation complete; documentation and GitHub final review ongoing |
-| 7 | Analysis and report | Planned |
+| 5 | Classification (SVM, k-NN, RF, MLP) | Done |
+| 6 | Metrics and statistics | Done |
+| 7 | Analysis and report | Ongoing |
 
 ## Limitations
 
