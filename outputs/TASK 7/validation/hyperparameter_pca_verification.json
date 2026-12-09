@@ -1,0 +1,159 @@
+{
+    "task": "7.3",
+    "status": "PASSED",
+    "activities": {
+        "7.3.1": "PASSED",
+        "7.3.2": "PASSED",
+        "7.3.3": "PASSED"
+    },
+    "validation_trials": 2460,
+    "ranked_configurations": 492,
+    "selected_configurations": 4,
+    "pca_performance_groups": 24,
+    "matched_pca_comparisons": 410,
+    "pca_models_inspected": 5,
+    "explained_variance_records": 1280,
+    "maximum_ranking_reconstruction_error": 2.7755575615628914e-17,
+    "numerical_tolerance": 1e-12,
+    "selected_configurations_summary": [
+        {
+            "classifier": "SVM",
+            "pca_dim": 2048,
+            "pca_setting": "No PCA",
+            "mean_val_macro_f1": 0.7733661550661429,
+            "mean_val_accuracy": 0.771388127999215,
+            "hyperparams_json": "{\"C\":10,\"class_weight\":\"balanced\",\"gamma\":\"scale\",\"kernel\":\"rbf\"}",
+            "partition_scores": [
+                0.774474747084533,
+                0.7528882912160353,
+                0.7470199429742435,
+                0.793057733182117,
+                0.799390060873786
+            ]
+        },
+        {
+            "classifier": "MLP",
+            "pca_dim": 2048,
+            "pca_setting": "No PCA",
+            "mean_val_macro_f1": 0.7819668729186888,
+            "mean_val_accuracy": 0.780337498650472,
+            "hyperparams_json": "{\"alpha\":0.001,\"hidden_layer_sizes\":[512],\"learning_rate_init\":0.0003}",
+            "partition_scores": [
+                0.7776590824617413,
+                0.7725329914285609,
+                0.7660294142424776,
+                0.7998618568641742,
+                0.7937510195964897
+            ]
+        },
+        {
+            "classifier": "Random Forest",
+            "pca_dim": 256,
+            "pca_setting": "256",
+            "mean_val_macro_f1": 0.6940426283298574,
+            "mean_val_accuracy": 0.6964563669481703,
+            "hyperparams_json": "{\"class_weight\":\"balanced_subsample\",\"max_depth\":null,\"max_features\":\"sqrt\",\"min_samples_leaf\":1,\"n_estimators\":500}",
+            "partition_scores": [
+                0.6949279830406137,
+                0.6740950015819168,
+                0.6530209083905228,
+                0.728376997630514,
+                0.7197922510057201
+            ]
+        },
+        {
+            "classifier": "k-NN",
+            "pca_dim": 64,
+            "pca_setting": "64",
+            "mean_val_macro_f1": 0.6256943058452774,
+            "mean_val_accuracy": 0.6364467751268255,
+            "hyperparams_json": "{\"metric\":\"euclidean\",\"n_neighbors\":21,\"weights\":\"distance\"}",
+            "partition_scores": [
+                0.6242105327687731,
+                0.6368620095568643,
+                0.5781834595417883,
+                0.6631343856870714,
+                0.6260811416718898
+            ]
+        }
+    ],
+    "figures_generated": 5,
+    "figure_exports": 5,
+    "figure_inventory": [
+        {
+            "figure": "hyperparameter_search_rankings",
+            "caption": "All 492 configurations ranked by mean clean-validation macro-F1 across five selection partitions.",
+            "files": [
+                "outputs/TASK 7/figures/hyperparameter_pca/hyperparameter_search_rankings.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/hyperparameter_pca/hyperparameter_search_rankings.png": "249723b2e2379aeed8811c4e8f2cd0bce54060a8c331f0af0ad91412e61efa8d"
+            }
+        },
+        {
+            "figure": "selected_classifier_performance",
+            "caption": "Selected clean-validation configurations with individual partition-level scores.",
+            "files": [
+                "outputs/TASK 7/figures/hyperparameter_pca/selected_classifier_performance.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/hyperparameter_pca/selected_classifier_performance.png": "dcb9862d2cd6a55201fe68a8a1df0fc40670973e071e377edda0d126174945a8"
+            }
+        },
+        {
+            "figure": "pca_validation_performance",
+            "caption": "Best and median configuration performance at each PCA setting; no PCA retains 2,048 features.",
+            "files": [
+                "outputs/TASK 7/figures/hyperparameter_pca/pca_validation_performance.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/hyperparameter_pca/pca_validation_performance.png": "3f94c12f72168414d392e0f523d5dca5cf256527a98f9fe03d2f314521369212"
+            }
+        },
+        {
+            "figure": "pca_vs_no_pca",
+            "caption": "Performance differences between PCA and no-PCA settings with identical classifier hyperparameters.",
+            "files": [
+                "outputs/TASK 7/figures/hyperparameter_pca/pca_vs_no_pca.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/hyperparameter_pca/pca_vs_no_pca.png": "df93982957df03f9428fe8ab10ea518cd30d8fdf87a8c67352e617cb4e529000"
+            }
+        },
+        {
+            "figure": "pca_explained_variance",
+            "caption": "Cumulative explained variance of the existing clean-training PCA models for p000-p004.",
+            "files": [
+                "outputs/TASK 7/figures/hyperparameter_pca/pca_explained_variance.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/hyperparameter_pca/pca_explained_variance.png": "a1f9f1d884f69562009baa18c0a2b8df1147ea87eaa5b3d7be89d3df33ddadd0"
+            }
+        }
+    ],
+    "tables": {
+        "outputs/TASK 7/tables/pca_validation_summary.csv": "bcfd22b2e64c2526f241b790bd8c98bc881fa1d0a1234c9051460a894e5e64a5",
+        "outputs/TASK 7/tables/pca_matched_configuration_differences.csv": "3f9078083091b58cfa3557d90daf106c25188674973ca8399127cfd3519eb6ed",
+        "outputs/TASK 7/tables/selected_configuration_summary.csv": "1e394f593882acc7533345778f7e61508253ea943ae5f48421c9e1a9941c4b05",
+        "outputs/TASK 7/tables/pca_explained_variance.csv": "85db783e2482629f0f4ec41824de2f3fc1c855c2e3ae5fa5dba7b22fcbc26627"
+    },
+    "documentation": "outputs/TASK 7/documentation/model_selection_findings.md",
+    "documentation_sha256": "eb069d282ee1b4a62b40556def8590e74600d569e1fcd7c84698a7c7ebe32b2d",
+    "input_sha256": {
+        "outputs/TASK 5/selection/stage1_configuration_ranking.csv": "4765f06e241b62a038e23dc9dc195c6f64706d78671528a4d0959c984b0f6dfa",
+        "outputs/TASK 5/selection/stage1_validation_results.csv": "6eff419c992e863849b03df12c96ec6fd947446cb2e659f6c7105cf467a08b3a",
+        "outputs/TASK 5/selection/stage1_search_plan.csv": "83293b8a4b1918763ee57a3b8a926ff1a63615941e2b9ba4be5ad08345acd1fd",
+        "outputs/TASK 5/selection/stage1_selected_configurations.json": "af22b4c1749638058869ce93f3133ed96da014e82b826983ef7897d450bc81bf",
+        "outputs/TASK 5/selection/stage1_selection_report.json": "314f8315ae2ea2ca4e4483e177c5589be506925f1bfc23d53c54ee36c7716aa3",
+        "data/features/xlsr_300m/clean.npy": "a67aea286b46b5949f866aa8da2baf298fa6a4a62af0bff78fa590d336bac31f",
+        "outputs/TASK 5/selection/preprocessing/p000.joblib": "ecdf821d2461645547983a4c91494764b60fc915bac0c9ccf3c08944f305a79d",
+        "outputs/TASK 5/selection/preprocessing/p001.joblib": "0d35ad0462ebf4e5045bdbc7536881369e1031b86c5350c3dd543e3d5d25d58d",
+        "outputs/TASK 5/selection/preprocessing/p002.joblib": "4ba98a9fbe5fa422f4b061ce06d8502f20ad69af0dad35c4cc5a5aabb4acfd3a",
+        "outputs/TASK 5/selection/preprocessing/p003.joblib": "681f525d0679e63e83dfdbd5349d953cddca4a9def9df4fe218490b8fad6cb46",
+        "outputs/TASK 5/selection/preprocessing/p004.joblib": "2a340c7f24bc3767917d70731589851dc06a7c974c558e9e0a408098b735f481"
+    },
+    "source_files_unchanged": true,
+    "model_training_performed": false,
+    "preprocessing_refitting_performed": false,
+    "discrepancies": 0
+}

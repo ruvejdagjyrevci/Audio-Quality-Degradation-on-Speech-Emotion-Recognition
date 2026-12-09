@@ -1,0 +1,187 @@
+{
+    "task": "7.4",
+    "status": "PASSED",
+    "activities": {
+        "7.4.1": "PASSED",
+        "7.4.2": "PASSED",
+        "7.4.3": "PASSED",
+        "7.4.4": "PASSED",
+        "7.4.5": "PASSED"
+    },
+    "primary_metric": "macro_f1",
+    "secondary_metric": "accuracy",
+    "classifiers": [
+        "SVM",
+        "MLP",
+        "Random Forest",
+        "k-NN"
+    ],
+    "evaluation_conditions": 27,
+    "codec_conditions_ranked": 25,
+    "partitions_per_condition": 100,
+    "bitrate_groups": [
+        "G.726",
+        "Opus",
+        "Codec2",
+        "MP3",
+        "AAC"
+    ],
+    "multi_bitrate_conditions": 20,
+    "single_setting_conditions": 5,
+    "ranking_definition": "mean_clean_minus_degraded_macro_f1",
+    "ranking_classifier_weighting": "equal",
+    "difference_definition": "condition_minus_clean",
+    "performance_display_unit": "percent",
+    "difference_display_unit": "percentage_points",
+    "standard_deviation_ddof": 1,
+    "percentiles": [
+        2.5,
+        97.5
+    ],
+    "percentile_method": "linear",
+    "interval_type": "empirical_percentile_interval",
+    "chance_accuracy_uniform": 0.16666666666666666,
+    "chance_accuracy_majority_corpus": 0.1707874227358237,
+    "chance_references_apply_to": "accuracy_only",
+    "numerical_tolerance": 1e-12,
+    "verification": {
+        "evaluation_records_verified": 10800,
+        "performance_groups_verified": 108,
+        "paired_records_verified": 10400,
+        "difference_groups_verified": 104,
+        "performance_statistics_checked": 864,
+        "difference_statistics_checked": 832,
+        "paired_differences_checked": 20800,
+        "identity_pairs_verified": 400,
+        "maximum_performance_reconstruction_error": 1.1102230246251565e-16,
+        "maximum_paired_reconstruction_error": 1.1102230246251565e-16,
+        "maximum_difference_reconstruction_error": 1.1102230246251565e-16
+    },
+    "figures_generated": 10,
+    "figure_exports": 10,
+    "figure_inventory": [
+        {
+            "figure": "clean_baseline_performance",
+            "caption": "Mean clean-test macro-F1 and accuracy across 100 partitions. Error bars represent sample standard deviations. Chance references apply to accuracy only.",
+            "files": [
+                "outputs/TASK 7/figures/performance/clean_baseline_performance.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/clean_baseline_performance.png": "c6ac5ea8a800c82f1df04d6c1752a34edc9e2b16a17cb58be592c0606c894d01"
+            }
+        },
+        {
+            "figure": "degradation_performance_heatmaps",
+            "caption": "Mean macro-F1 and accuracy for four classifiers across all 27 evaluation conditions and 100 frozen partitions.",
+            "files": [
+                "outputs/TASK 7/figures/performance/degradation_performance_heatmaps.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/degradation_performance_heatmaps.png": "14d3e6a0fd9d66d2c0d72b83d3e46b71af2b91029c51891522e02a7f6b7d7bd5"
+            }
+        },
+        {
+            "figure": "degradation_baseline_difference_heatmaps",
+            "caption": "Mean paired performance differences relative to clean speech in percentage points. Negative values indicate deterioration. The clean reference is zero by definition.",
+            "files": [
+                "outputs/TASK 7/figures/performance/degradation_baseline_difference_heatmaps.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/degradation_baseline_difference_heatmaps.png": "8ff6ce465936a06d327ad300847d429814145cbe6097f081aa215f46288c7d5d"
+            }
+        },
+        {
+            "figure": "codec_bitrate_macro_f1_curves",
+            "caption": "Mean Macro-F1 across the five codecs with multiple bitrate settings. Dashed lines represent classifier-specific clean baselines. Single-setting codecs are included in the overall heatmaps and degradation rankings.",
+            "files": [
+                "outputs/TASK 7/figures/performance/codec_bitrate_macro_f1_curves.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/codec_bitrate_macro_f1_curves.png": "4cfd892c7b8d452ce1c19cca4304246850391e7b2f73cdb5e6dce8242ed87cd6"
+            }
+        },
+        {
+            "figure": "codec_bitrate_accuracy_curves",
+            "caption": "Mean Accuracy across the five codecs with multiple bitrate settings. Dashed lines represent classifier-specific clean baselines. Single-setting codecs are included in the overall heatmaps and degradation rankings.",
+            "files": [
+                "outputs/TASK 7/figures/performance/codec_bitrate_accuracy_curves.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/codec_bitrate_accuracy_curves.png": "2e7dbdb74e4381877e099ad0c560953445a37e1723b8a7c03dedfc10b5a65d64"
+            }
+        },
+        {
+            "figure": "codec_degradation_ranking",
+            "caption": "Ranking of all 25 codec conditions by mean macro-F1 loss, with equal weighting across the four classifiers. Positive loss indicates deterioration; negative loss indicates improvement. Individual classifier losses are shown as points.",
+            "files": [
+                "outputs/TASK 7/figures/performance/codec_degradation_ranking.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/codec_degradation_ranking.png": "5dd0afe85ac16871e43534c82e26eac0ec21832d323efe6e40a44acf0fbea660"
+            }
+        },
+        {
+            "figure": "partition_macro_f1_distributions",
+            "caption": "Macro-F1 distributions across 100 partitions for all classifiers and conditions. Boxes represent the interquartile range, central lines represent medians, whiskers follow the 1.5-IQR convention, and diamonds represent means.",
+            "files": [
+                "outputs/TASK 7/figures/performance/partition_macro_f1_distributions.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/partition_macro_f1_distributions.png": "592b13745c09f12d092fe9f95831b3403d3e99889dd15f247b994da5268f2ea7"
+            }
+        },
+        {
+            "figure": "partition_standard_deviation_heatmaps",
+            "caption": "Sample standard deviations of macro-F1 and accuracy across 100 partitions, calculated using ddof=1 and expressed in percentage points.",
+            "files": [
+                "outputs/TASK 7/figures/performance/partition_standard_deviation_heatmaps.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/partition_standard_deviation_heatmaps.png": "dc230296611cb01de4c928dfe09c10af163a61671e55303b42d47dcc90362fd8"
+            }
+        },
+        {
+            "figure": "partition_macro_f1_percentile_intervals",
+            "caption": "Mean Macro-F1 and empirical 2.5th-97.5th percentile intervals across 100 partitions. These intervals describe the observed partition-level distribution and are not confidence intervals for the mean.",
+            "files": [
+                "outputs/TASK 7/figures/performance/partition_macro_f1_percentile_intervals.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/partition_macro_f1_percentile_intervals.png": "e051efab5387c374846a366c8214899539c799bb697d0704305c93fa07de46b2"
+            }
+        },
+        {
+            "figure": "partition_accuracy_percentile_intervals",
+            "caption": "Mean Accuracy and empirical 2.5th-97.5th percentile intervals across 100 partitions. These intervals describe the observed partition-level distribution and are not confidence intervals for the mean.",
+            "files": [
+                "outputs/TASK 7/figures/performance/partition_accuracy_percentile_intervals.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/performance/partition_accuracy_percentile_intervals.png": "d3f6df4077d53157e3471cfbe60d79f8e2e84372f27253704180f92b59427444"
+            }
+        }
+    ],
+    "tables": {
+        "outputs/TASK 7/tables/clean_baseline_summary.csv": "92ec7b62a92c6e62c9be65d012e3f0c3adbe89ac7069c275257a6716da4f7c7d",
+        "outputs/TASK 7/tables/condition_performance_summary.csv": "2b4dde2e2a5894264d60e052e654150f47340759561db64ec1d64bea4c31a124",
+        "outputs/TASK 7/tables/codec_bitrate_performance.csv": "7c5f61598ad326893f280c3b32d007d591ae9aea83fb0a579a49aa4430a5e084",
+        "outputs/TASK 7/tables/codec_degradation_ranking.csv": "3ac65d6550c20a542602587cf4698ca42431397e8a2e205aadd4a14bb6d6236d"
+    },
+    "input_sha256": {
+        "outputs/TASK 5/results/stage2/mismatched_results.csv": "ac2e59d1b4101942af49ac1fc059854b47daf6157d10e7438b6d661df8ec64c8",
+        "outputs/TASK 6/results/performance_aggregation.csv": "452e260271b5e6edef24857ca09e4a87ad74ffab87a846357520e01563b06828",
+        "outputs/TASK 6/results/paired_baseline_differences.csv": "bf1dd24c4329be71c73b66a4b0c952f061d3952f2e3e77c89a7b3583e654af93",
+        "outputs/TASK 6/results/aggregated_baseline_differences.csv": "9612b6a6635f379c3e4cd334d39d58f217af9c7cc2ac6151f67657ce89ef058a"
+    },
+    "source_files_unchanged": true,
+    "model_training_performed": false,
+    "feature_extraction_performed": false,
+    "discrepancies": 0,
+    "limitations": [
+        "Bitrate comparisons are interpreted within individual codecs rather than as a universal degradation severity scale.",
+        "The overall ranking equally weights the four classifiers and may conceal classifier-specific responses.",
+        "Empirical percentile intervals are not confidence intervals for the mean.",
+        "Repeated partitions are not independent replications of the underlying corpus.",
+        "The clean self-comparison is zero by definition."
+    ]
+}

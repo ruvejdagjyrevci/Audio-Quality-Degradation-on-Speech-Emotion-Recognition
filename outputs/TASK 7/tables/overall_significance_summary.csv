@@ -1,0 +1,3 @@
+metric,comparisons,significant_raw,significant_holm_classifier,significant_holm_global,not_significant_holm_global,globally_significant_negative_mean,globally_significant_positive_mean,globally_significant_unchanged_mean,mean_loss_significant,mean_loss_not_significant,minimum_absolute_significant_difference,maximum_absolute_nonsignificant_difference
+macro_f1,100,93,91,90,10,89,1,0,0.10273872553926956,0.00072915958129359838,0.0021505192106785211,0.0021009690490178634
+accuracy,100,93,93,93,7,92,1,0,0.089106777390345018,0.00070065739360559119,0.0018288697355666917,0.0015499180683787705

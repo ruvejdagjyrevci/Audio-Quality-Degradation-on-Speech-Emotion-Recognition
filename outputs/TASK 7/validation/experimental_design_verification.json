@@ -1,0 +1,128 @@
+{
+    "task": "7.2",
+    "status": "PASSED",
+    "activities": {
+        "7.2.1": "PASSED",
+        "7.2.2": "PASSED",
+        "7.2.3": "PASSED"
+    },
+    "dataset_summary": {
+        "recordings": 7442,
+        "speakers": 91,
+        "emotion_counts": {
+            "ANG": 1271,
+            "DIS": 1271,
+            "FEA": 1271,
+            "HAP": 1271,
+            "NEU": 1087,
+            "SAD": 1271
+        },
+        "duration_mean_seconds": 2.5428836670249932,
+        "duration_median_seconds": 2.5025,
+        "duration_std_seconds": 0.5059785910764006,
+        "duration_min_seconds": 1.2679375,
+        "duration_max_seconds": 5.005,
+        "total_audio_hours": 5.256705625,
+        "recordings_per_speaker_min": 76,
+        "recordings_per_speaker_max": 82
+    },
+    "partition_summary": {
+        "train": {
+            "speakers": 64,
+            "recordings_mean": 5233.79,
+            "recordings_std": 4.835255626096409,
+            "recordings_min": 5228,
+            "recordings_max": 5247
+        },
+        "val": {
+            "speakers": 9,
+            "recordings_mean": 736.04,
+            "recordings_std": 2.9402123196885777,
+            "recordings_min": 725,
+            "recordings_max": 738
+        },
+        "test": {
+            "speakers": 18,
+            "recordings_mean": 1472.17,
+            "recordings_std": 4.0478326910767315,
+            "recordings_min": 1458,
+            "recordings_max": 1476
+        }
+    },
+    "partitions_verified": 100,
+    "figures_generated": 6,
+    "figure_exports": 6,
+    "figure_inventory": [
+        {
+            "figure": "emotion_class_distribution",
+            "caption": "Recording counts and corpus proportions for each emotion.",
+            "files": [
+                "outputs/TASK 7/figures/experimental_design/emotion_class_distribution.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/experimental_design/emotion_class_distribution.png": "4e5973aae1426ec7eabb7b8ff2449428cf23b495149fc01daff0127085a862f9"
+            }
+        },
+        {
+            "figure": "speaker_recording_distribution",
+            "caption": "Recording counts for all 91 speakers, ordered by count.",
+            "files": [
+                "outputs/TASK 7/figures/experimental_design/speaker_recording_distribution.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/experimental_design/speaker_recording_distribution.png": "dc2764aee9e425d90f452ef4200ca9ba0482bee29dfb8ad83d5a791fd6ebd444"
+            }
+        },
+        {
+            "figure": "recording_duration_distribution",
+            "caption": "Recording duration histogram with mean and median references.",
+            "files": [
+                "outputs/TASK 7/figures/experimental_design/recording_duration_distribution.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/experimental_design/recording_duration_distribution.png": "daeefc38109d5484fbe5a502ce9182be0eddb3b5fa983c2f96d5c769c40a0c0b"
+            }
+        },
+        {
+            "figure": "speaker_disjoint_partition_design",
+            "caption": "Fixed speaker allocation within each frozen partition.",
+            "files": [
+                "outputs/TASK 7/figures/experimental_design/speaker_disjoint_partition_design.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/experimental_design/speaker_disjoint_partition_design.png": "f5c66a16b7d86978cd62f5be6ef39095f6db8056bd09f4960c8432bb4b51f327"
+            }
+        },
+        {
+            "figure": "partition_recording_variability",
+            "caption": "Recording-count distributions across the 100 frozen partitions.",
+            "files": [
+                "outputs/TASK 7/figures/experimental_design/partition_recording_variability.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/experimental_design/partition_recording_variability.png": "f924d64f58bfe4f2d9a180698c018ae79cde5510063adc85b74410dbc1fd0ad8"
+            }
+        },
+        {
+            "figure": "experimental_pipeline",
+            "caption": "Clean-trained classifiers evaluated on clean, identity and codec-degraded test audio using frozen preprocessing.",
+            "files": [
+                "outputs/TASK 7/figures/experimental_design/experimental_pipeline.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/experimental_design/experimental_pipeline.png": "a26aac145b1d189ddc6c107be970824b4fc937f4e302b95114ab2270dd0840c6"
+            }
+        }
+    ],
+    "tables": {
+        "outputs/TASK 7/tables/dataset_emotion_distribution.csv": "26749c91d31ceb886072d1577382cd7de75ac692bfce675b1008b1d1935ae3ef",
+        "outputs/TASK 7/tables/dataset_speaker_distribution.csv": "badba277ba6ab31b6a957f34b871082e58318420a7020fe45b390e04f7fb76d8",
+        "outputs/TASK 7/tables/dataset_duration_distribution.csv": "18a732fb4cb95c344ed25f17afab6c8b3ebf647b46163b131c173a9ff9e427ad",
+        "outputs/TASK 7/tables/partition_recording_counts.csv": "7b2909716972f3fbe3403dc603eb13afee7c014e678737449a290d9bfb795587"
+    },
+    "source_files_checked": 101,
+    "source_files_unchanged": true,
+    "model_training_performed": false,
+    "feature_extraction_performed": false,
+    "discrepancies": 0
+}

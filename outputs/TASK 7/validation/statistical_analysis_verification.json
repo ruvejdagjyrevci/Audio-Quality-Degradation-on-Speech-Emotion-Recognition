@@ -1,0 +1,131 @@
+{
+    "task": "7.6",
+    "status": "PASSED",
+    "activities": {
+        "7.6.1": "PASSED",
+        "7.6.2": "PASSED",
+        "7.6.3": "PASSED"
+    },
+    "primary_metric": "macro_f1",
+    "secondary_metric": "accuracy",
+    "statistical_test": "wilcoxon_signed_rank",
+    "alternative_hypothesis": "two_sided",
+    "significance_alpha": 0.05,
+    "statistical_comparisons_verified": 200,
+    "primary_comparisons": 100,
+    "secondary_comparisons": 100,
+    "partitions_per_comparison": 100,
+    "holm_adjustments_verified": 400,
+    "classifier_correction_family_size": 25,
+    "global_correction_family_size": 100,
+    "maximum_holm_reconstruction_error": 0.0,
+    "maximum_paired_summary_error": 0.0,
+    "rank_input_rounding_decimals": 12,
+    "numerical_tolerance": 1e-12,
+    "difference_definition": "condition_minus_clean",
+    "loss_definition": "clean_minus_condition",
+    "percentiles": [
+        2.5,
+        97.5
+    ],
+    "interval_type": "empirical_percentile_interval",
+    "percentile_method": "linear",
+    "figure_formats": [
+        "png"
+    ],
+    "figure_dpi": 300,
+    "figures_generated": 5,
+    "figure_exports": 5,
+    "figure_inventory": [
+        {
+            "figure": "paired_macro_f1_differences",
+            "caption": "Mean paired Macro-F1 differences and empirical percentile intervals across the 100 frozen partitions. Intervals describe observed variability, not confidence intervals.",
+            "files": [
+                "outputs/TASK 7/figures/statistical_significance/paired_macro_f1_differences.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/statistical_significance/paired_macro_f1_differences.png": "44c54efea4ce43abde02d6b3d1d8f676051b0ca3d33ad596caa4c9b1dc55152c"
+            }
+        },
+        {
+            "figure": "paired_accuracy_differences",
+            "caption": "Mean paired Accuracy differences and empirical percentile intervals across the 100 frozen partitions. Intervals describe observed variability, not confidence intervals.",
+            "files": [
+                "outputs/TASK 7/figures/statistical_significance/paired_accuracy_differences.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/statistical_significance/paired_accuracy_differences.png": "6962c14c798bb05a0d7998e61758b6d64e80a783d41245e237c11e657211e580"
+            }
+        },
+        {
+            "figure": "macro_f1_statistical_significance_heatmaps",
+            "caption": "Raw and Holm-adjusted Macro-F1 p-values from paired Wilcoxon signed-rank tests. Classifier-wise correction covers 25 codec comparisons; global correction covers 100 comparisons separately for each metric.",
+            "files": [
+                "outputs/TASK 7/figures/statistical_significance/macro_f1_statistical_significance_heatmaps.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/statistical_significance/macro_f1_statistical_significance_heatmaps.png": "cadc725d7d5fef10c4e2f35d9c4774a93926c2b17c5fb860414f723445ba31f4"
+            }
+        },
+        {
+            "figure": "accuracy_statistical_significance_heatmaps",
+            "caption": "Raw and Holm-adjusted Accuracy p-values from paired Wilcoxon signed-rank tests. Classifier-wise correction covers 25 codec comparisons; global correction covers 100 comparisons separately for each metric.",
+            "files": [
+                "outputs/TASK 7/figures/statistical_significance/accuracy_statistical_significance_heatmaps.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/statistical_significance/accuracy_statistical_significance_heatmaps.png": "805cd2afb2fe0ddeff169893d2885f7811ed5ca476430da5e96c39a5d3a4a462"
+            }
+        },
+        {
+            "figure": "performance_loss_vs_statistical_significance",
+            "caption": "Mean paired performance loss compared with globally Holm-adjusted p-values. Each point represents one classifier-codec comparison. Statistical significance does not establish practical importance.",
+            "files": [
+                "outputs/TASK 7/figures/statistical_significance/performance_loss_vs_statistical_significance.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/statistical_significance/performance_loss_vs_statistical_significance.png": "49baedc159818bf4da8f838d4d0debee9e254a870aaf7d357b670532a1e646fc"
+            }
+        }
+    ],
+    "tables": {
+        "outputs/TASK 7/tables/statistical_effect_magnitude.csv": "8e70a2a57e4d5aba9b02b7a84fd2a1eb4638efad3920a65b536268298fd50b3a",
+        "outputs/TASK 7/tables/classifier_significance_summary.csv": "25839be456cc41ef3a15a2f5c4fb28f4352e7bcb3c2c3de3b3e62b25a4bebf5f",
+        "outputs/TASK 7/tables/overall_significance_summary.csv": "2669c8e5186551c053bc37aa980816ad329d70dc31140e4286203838c78bdeaa"
+    },
+    "documentation": "outputs/TASK 7/documentation/statistical_analysis_findings.md",
+    "documentation_sha256": "201c717b843414184be5055611f5415492dda218be8101fd5f4b2391494fb1de",
+    "input_sha256": {
+        "outputs/TASK 5/results/stage2/mismatched_results.csv": "ac2e59d1b4101942af49ac1fc059854b47daf6157d10e7438b6d661df8ec64c8",
+        "outputs/TASK 6/results/performance_aggregation.csv": "452e260271b5e6edef24857ca09e4a87ad74ffab87a846357520e01563b06828",
+        "outputs/TASK 6/results/paired_baseline_differences.csv": "bf1dd24c4329be71c73b66a4b0c952f061d3952f2e3e77c89a7b3583e654af93",
+        "outputs/TASK 6/results/aggregated_baseline_differences.csv": "9612b6a6635f379c3e4cd334d39d58f217af9c7cc2ac6151f67657ce89ef058a",
+        "outputs/TASK 6/results/statistical_significance.csv": "2e1771fc86418d4ec8ef3fa529e5e09ac41248ac636aef5106200f363839423c",
+        "outputs/TASK 6/validation/statistical_significance_verification.json": "9d761f50f8a01e7a2cf6fcc22f07b17be3f2d834318abb74098688520cfafdbc"
+    },
+    "input_verification": {
+        "evaluation_records_verified": 10800,
+        "performance_groups_verified": 108,
+        "paired_records_verified": 10400,
+        "difference_groups_verified": 104,
+        "performance_statistics_checked": 864,
+        "difference_statistics_checked": 832,
+        "paired_differences_checked": 20800,
+        "identity_pairs_verified": 400,
+        "maximum_performance_reconstruction_error": 1.1102230246251565e-16,
+        "maximum_paired_reconstruction_error": 1.1102230246251565e-16,
+        "maximum_difference_reconstruction_error": 1.1102230246251565e-16
+    },
+    "source_files_unchanged": true,
+    "new_hypothesis_tests_performed": false,
+    "model_training_performed": false,
+    "feature_extraction_performed": false,
+    "discrepancies": 0,
+    "limitations": [
+        "Repeated partition dependence limits inferential interpretation.",
+        "Holm correction does not eliminate dependence between partition observations.",
+        "Empirical percentile intervals are not confidence intervals.",
+        "Statistical significance does not establish practical importance.",
+        "Non-significance does not establish equivalence."
+    ]
+}

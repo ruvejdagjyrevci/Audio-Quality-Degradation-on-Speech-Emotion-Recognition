@@ -1,0 +1,5 @@
+metric,robustness_measure,classifiers,pearson_r,interpretation
+macro_f1,mean_macro_f1_loss,4,0.93771791453007491,descriptive_only
+macro_f1,mean_macro_f1_retained,4,-0.83313580411843713,descriptive_only
+accuracy,mean_accuracy_loss,4,0.9190513909921979,descriptive_only
+accuracy,mean_accuracy_retained,4,-0.79641536091035314,descriptive_only

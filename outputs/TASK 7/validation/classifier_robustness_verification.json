@@ -1,0 +1,132 @@
+{
+    "task": "7.5",
+    "status": "PASSED",
+    "activities": {
+        "7.5.1": "PASSED",
+        "7.5.2": "PASSED",
+        "7.5.3": "PASSED"
+    },
+    "classifiers": [
+        "SVM",
+        "MLP",
+        "Random Forest",
+        "k-NN"
+    ],
+    "codec_conditions": 25,
+    "classifier_condition_comparisons": 100,
+    "classifier_summaries": 4,
+    "codec_classifier_summaries": 36,
+    "baseline_relationships": 4,
+    "partitions_per_condition": 100,
+    "primary_metric": "macro_f1",
+    "secondary_metric": "accuracy",
+    "absolute_loss_definition": "clean_mean_minus_degraded_mean",
+    "retention_definition": "degraded_mean_divided_by_clean_mean",
+    "condition_weighting": "equal",
+    "clean_and_identity_excluded_from_codec_averages": true,
+    "performance_ranking": "highest_degraded_performance",
+    "absolute_robustness_ranking": "smallest_absolute_loss",
+    "relative_robustness_ranking": "highest_retention",
+    "rank_tie_method": "min",
+    "rank_rounding_decimals": 12,
+    "correlation_method": "pearson_descriptive_only",
+    "correlation_sample_size": 4,
+    "maximum_robustness_reconstruction_error": 5.377642775528102e-16,
+    "numerical_tolerance": 1e-12,
+    "input_verification": {
+        "evaluation_records_verified": 10800,
+        "performance_groups_verified": 108,
+        "paired_records_verified": 10400,
+        "difference_groups_verified": 104,
+        "performance_statistics_checked": 864,
+        "difference_statistics_checked": 832,
+        "paired_differences_checked": 20800,
+        "identity_pairs_verified": 400,
+        "maximum_performance_reconstruction_error": 1.1102230246251565e-16,
+        "maximum_paired_reconstruction_error": 1.1102230246251565e-16,
+        "maximum_difference_reconstruction_error": 1.1102230246251565e-16
+    },
+    "figures_generated": 6,
+    "figure_exports": 6,
+    "figure_inventory": [
+        {
+            "figure": "classifier_absolute_degradation_losses",
+            "caption": "Mean absolute performance losses across the 25 codec conditions. Vertical lines represent the minimum-to-maximum condition-level loss range, not confidence intervals.",
+            "files": [
+                "outputs/TASK 7/figures/robustness/classifier_absolute_degradation_losses.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/robustness/classifier_absolute_degradation_losses.png": "298070594fc58be53e219430c54fefa85fe9d0381ffc6ef871a3916e4dad45d6"
+            }
+        },
+        {
+            "figure": "classifier_retained_performance",
+            "caption": "Retained performance calculated as the condition mean divided by the corresponding classifier's clean mean. Each point represents one codec condition; 100% indicates unchanged performance.",
+            "files": [
+                "outputs/TASK 7/figures/robustness/classifier_retained_performance.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/robustness/classifier_retained_performance.png": "12f68beb0669b1af6483ca272e139af1b05e01e13eceaa91549830a4785f6c07"
+            }
+        },
+        {
+            "figure": "condition_specific_classifier_rankings",
+            "caption": "Condition-specific rankings based on absolute degraded recognition performance. Rank 1 indicates the highest performance.",
+            "files": [
+                "outputs/TASK 7/figures/robustness/condition_specific_classifier_rankings.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/robustness/condition_specific_classifier_rankings.png": "8b8dd5ffbe1c504e1c0fb081a5eff026b8710d8824812a6feda9c68829ed5c3a"
+            }
+        },
+        {
+            "figure": "condition_specific_robustness_rankings",
+            "caption": "Condition-specific rankings based on absolute performance loss relative to each classifier's clean baseline. Rank 1 indicates the smallest loss.",
+            "files": [
+                "outputs/TASK 7/figures/robustness/condition_specific_robustness_rankings.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/robustness/condition_specific_robustness_rankings.png": "5ee3d2b9538d0eec05a6d9130cc76b417ca12b0c11bebb83cb0b2bb90d0e49ff"
+            }
+        },
+        {
+            "figure": "codec_specific_classifier_robustness",
+            "caption": "Mean absolute performance losses within each codec type. Conditions are equally weighted within each type. The number of evaluated settings differs between codecs.",
+            "files": [
+                "outputs/TASK 7/figures/robustness/codec_specific_classifier_robustness.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/robustness/codec_specific_classifier_robustness.png": "9ae94b7e71aba645e52c0a5b89a6b917233907a8aee03cf204c8e2d7b4257929"
+            }
+        },
+        {
+            "figure": "baseline_robustness_relationship",
+            "caption": "Descriptive relationships between clean performance and mean absolute loss or retained performance. Each point represents one classifier. Correlations are descriptive and are not inferential tests.",
+            "files": [
+                "outputs/TASK 7/figures/robustness/baseline_robustness_relationship.png"
+            ],
+            "sha256": {
+                "outputs/TASK 7/figures/robustness/baseline_robustness_relationship.png": "405af42613c28a5a25c75787043632061d774e9d6af3fa83f4046a9e7622d1aa"
+            }
+        }
+    ],
+    "tables": {
+        "outputs/TASK 7/tables/classifier_condition_robustness.csv": "0bd50770d19ddeac13afac75bae89be800cfee6532e9362ca0cd8a36b1b98407",
+        "outputs/TASK 7/tables/classifier_robustness_summary.csv": "69c75fbf0e4adf6b90081ad475c5562c47560d0c391fde8239fe12070d6820fc",
+        "outputs/TASK 7/tables/codec_classifier_robustness_summary.csv": "0490c001a2e7b7add0a8bed376998536aa60501743d19e0ba144e798be9621d8",
+        "outputs/TASK 7/tables/baseline_robustness_relationships.csv": "9dc16d0019cb2237e9b524c0a9933557dec6a543a3ecd96eddf5af76c2aad37b"
+    },
+    "documentation": "outputs/TASK 7/documentation/classifier_robustness_findings.md",
+    "documentation_sha256": "92d2b04a2406b4ace14b71a01f6345595be6db5cee6b1bc86c9a3d77d1b48604",
+    "input_sha256": {
+        "outputs/TASK 5/results/stage2/mismatched_results.csv": "ac2e59d1b4101942af49ac1fc059854b47daf6157d10e7438b6d661df8ec64c8",
+        "outputs/TASK 6/results/performance_aggregation.csv": "452e260271b5e6edef24857ca09e4a87ad74ffab87a846357520e01563b06828",
+        "outputs/TASK 6/results/paired_baseline_differences.csv": "bf1dd24c4329be71c73b66a4b0c952f061d3952f2e3e77c89a7b3583e654af93",
+        "outputs/TASK 6/results/aggregated_baseline_differences.csv": "9612b6a6635f379c3e4cd334d39d58f217af9c7cc2ac6151f67657ce89ef058a",
+        "outputs/TASK 7/validation/performance_analysis_verification.json": "7dfe5be9a5043ca5b1ac5c674affe7fe8d0557e67022cd836fc214ce5e69c875"
+    },
+    "source_files_unchanged": true,
+    "model_training_performed": false,
+    "feature_extraction_performed": false,
+    "discrepancies": 0
+}

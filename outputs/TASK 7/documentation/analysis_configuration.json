@@ -1,0 +1,260 @@
+{
+    "scope": {
+        "semester": 1,
+        "corpus": "CREMA-D",
+        "recordings": 7442,
+        "speakers": 91,
+        "extractor": "xlsr_300m",
+        "embedding_dimension": 2048,
+        "evaluation_arm": "X",
+        "training_condition": "clean",
+        "degradation_family": "family_b",
+        "codec_conditions": 25,
+        "evaluation_conditions": 27,
+        "partitions": 100,
+        "classifiers": [
+            "SVM",
+            "MLP",
+            "Random Forest",
+            "k-NN"
+        ],
+        "primary_metric": "macro_f1",
+        "secondary_metric": "accuracy",
+        "additional_training": false,
+        "additional_feature_extraction": false,
+        "pca_analysis": "Existing clean-validation results only",
+        "cross_extractor_comparison": "Deferred",
+        "matched_vs_mismatched_comparison": "Deferred"
+    },
+    "classifier_order": [
+        "SVM",
+        "MLP",
+        "Random Forest",
+        "k-NN"
+    ],
+    "classifier_colors": {
+        "SVM": "#0072B2",
+        "MLP": "#D55E00",
+        "Random Forest": "#009E73",
+        "k-NN": "#CC79A7"
+    },
+    "classifier_markers": {
+        "SVM": "o",
+        "MLP": "s",
+        "Random Forest": "^",
+        "k-NN": "D"
+    },
+    "emotion_order": [
+        "ANG",
+        "DIS",
+        "FEA",
+        "HAP",
+        "NEU",
+        "SAD"
+    ],
+    "emotion_labels": {
+        "ANG": "Anger",
+        "DIS": "Disgust",
+        "FEA": "Fear",
+        "HAP": "Happiness",
+        "NEU": "Neutral",
+        "SAD": "Sadness"
+    },
+    "emotion_colors": {
+        "ANG": "#C44E52",
+        "DIS": "#8172B3",
+        "FEA": "#4C72B0",
+        "HAP": "#DD8452",
+        "NEU": "#8C8C8C",
+        "SAD": "#55A6A6"
+    },
+    "codec_groups": {
+        "G.711": [
+            "g711_alaw",
+            "g711_ulaw"
+        ],
+        "G.722": [
+            "g722_64k"
+        ],
+        "G.726": [
+            "g726_16k",
+            "g726_24k",
+            "g726_32k",
+            "g726_40k"
+        ],
+        "GSM-FR": [
+            "gsm_fr"
+        ],
+        "Opus": [
+            "opus_6k",
+            "opus_8k",
+            "opus_12k",
+            "opus_16k",
+            "opus_24k",
+            "opus_32k",
+            "opus_64k"
+        ],
+        "Speex": [
+            "speex_nb"
+        ],
+        "Codec2": [
+            "codec2_1600",
+            "codec2_2400",
+            "codec2_3200"
+        ],
+        "MP3": [
+            "mp3_32k",
+            "mp3_64k",
+            "mp3_128k"
+        ],
+        "AAC": [
+            "aac_32k",
+            "aac_64k",
+            "aac_128k"
+        ]
+    },
+    "condition_order": [
+        "clean",
+        "identity",
+        "g711_alaw",
+        "g711_ulaw",
+        "g722_64k",
+        "g726_16k",
+        "g726_24k",
+        "g726_32k",
+        "g726_40k",
+        "gsm_fr",
+        "opus_6k",
+        "opus_8k",
+        "opus_12k",
+        "opus_16k",
+        "opus_24k",
+        "opus_32k",
+        "opus_64k",
+        "speex_nb",
+        "codec2_1600",
+        "codec2_2400",
+        "codec2_3200",
+        "mp3_32k",
+        "mp3_64k",
+        "mp3_128k",
+        "aac_32k",
+        "aac_64k",
+        "aac_128k"
+    ],
+    "condition_labels": {
+        "clean": "Clean",
+        "identity": "Identity",
+        "g711_alaw": "G.711 A-law",
+        "g711_ulaw": "G.711 mu-law",
+        "g722_64k": "G.722 64k",
+        "gsm_fr": "GSM-FR",
+        "speex_nb": "Speex NB",
+        "codec2_1600": "Codec2 1.6k",
+        "codec2_2400": "Codec2 2.4k",
+        "codec2_3200": "Codec2 3.2k",
+        "g726_16k": "G.726 16k",
+        "g726_24k": "G.726 24k",
+        "g726_32k": "G.726 32k",
+        "g726_40k": "G.726 40k",
+        "opus_6k": "Opus 6k",
+        "opus_8k": "Opus 8k",
+        "opus_12k": "Opus 12k",
+        "opus_16k": "Opus 16k",
+        "opus_24k": "Opus 24k",
+        "opus_32k": "Opus 32k",
+        "opus_64k": "Opus 64k",
+        "mp3_32k": "MP3 32k",
+        "mp3_64k": "MP3 64k",
+        "mp3_128k": "MP3 128k",
+        "aac_32k": "AAC 32k",
+        "aac_64k": "AAC 64k",
+        "aac_128k": "AAC 128k"
+    },
+    "figure_categories": [
+        "experimental_design",
+        "hyperparameter_pca",
+        "performance",
+        "robustness",
+        "statistical_significance",
+        "emotion_level",
+        "confusion_matrices"
+    ],
+    "figure_dpi": 300,
+    "figure_formats": [
+        "png"
+    ],
+    "performance_colormap": "viridis",
+    "difference_colormap": "RdBu",
+    "confusion_colormap": "Blues",
+    "plot_style": {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "figure.figsize": [
+            10,
+            6
+        ],
+        "figure.dpi": 120,
+        "figure.facecolor": "white",
+        "axes.facecolor": "white",
+        "axes.titlesize": 13,
+        "axes.titleweight": "bold",
+        "axes.labelsize": 11,
+        "axes.spines.top": false,
+        "axes.spines.right": false,
+        "axes.edgecolor": "#444444",
+        "axes.linewidth": 0.8,
+        "axes.grid": false,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
+        "legend.fontsize": 9,
+        "legend.frameon": false,
+        "grid.color": "#DDDDDD",
+        "grid.linewidth": 0.6,
+        "lines.linewidth": 1.8,
+        "savefig.dpi": 300,
+        "savefig.facecolor": "white",
+        "savefig.bbox": "tight",
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42
+    },
+    "numerical_tolerance": 1e-12,
+    "performance_display_unit": "percent",
+    "difference_display_unit": "percentage_points",
+    "chance_accuracy_uniform": 0.16666666666666666,
+    "chance_accuracy_majority_corpus": 0.1707874227358237,
+    "chance_references_apply_to": "accuracy_only",
+    "difference_definition": "condition_minus_clean",
+    "aggregation": "unweighted_partition_level",
+    "standard_deviation_ddof": 1,
+    "percentiles": [
+        2.5,
+        97.5
+    ],
+    "percentile_method": "linear",
+    "interval_type": "empirical_percentile_interval",
+    "significance_alpha": 0.05,
+    "environment": {
+        "python": "3.14.7",
+        "numpy": "2.5.3",
+        "pandas": "3.0.6",
+        "matplotlib": "3.11.2",
+        "backend": "Agg"
+    },
+    "directories": [
+        "scripts/TASK 7",
+        "outputs/TASK 7/figures",
+        "outputs/TASK 7/figures/experimental_design",
+        "outputs/TASK 7/figures/hyperparameter_pca",
+        "outputs/TASK 7/figures/performance",
+        "outputs/TASK 7/figures/robustness",
+        "outputs/TASK 7/figures/statistical_significance",
+        "outputs/TASK 7/figures/emotion_level",
+        "outputs/TASK 7/figures/confusion_matrices",
+        "outputs/TASK 7/tables",
+        "outputs/TASK 7/validation",
+        "outputs/TASK 7/documentation",
+        "pilot/TASK 7/scripts",
+        "pilot/TASK 7/output"
+    ]
+}

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task 7 - Scientific Figure Gallery</title>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f4f4;
+                color: #222;
+                max-width: 1500px;
+                margin: auto;
+                padding: 32px;
+            }
+            h1, h2 {
+                margin-bottom: 16px;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns:
+                    repeat(auto-fit, minmax(360px, 1fr));
+                gap: 20px;
+            }
+            .figure {
+                background: white;
+                border: 1px solid #ddd;
+                padding: 20px;
+            }
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+            p {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            a {
+                color: #0072B2;
+            }
+        </style>
+        
+</head>
+<body>
+<h1>Task 7 - Scientific Figure Gallery</h1>
+<p>39 principal figures and 108 supplementary confusion matrices.</p>
+<p>Click any image to inspect its full resolution.</p>
+<p>Review labels, legends, scales, annotations, reference lines, readability and captions.</p>
+<h2>Experimental Design</h2>
+<div class="grid">
+<div class="figure">
+<h3>F001 - emotion_class_distribution</h3>
+<a href="../figures/experimental_design/emotion_class_distribution.png" target="_blank" rel="noopener">
+<img src="../figures/experimental_design/emotion_class_distribution.png" alt="F001 - emotion_class_distribution" loading="lazy">
+</a>
+<p>Recording counts and corpus proportions for each emotion.</p>
+</div>
+<div class="figure">
+<h3>F002 - speaker_recording_distribution</h3>
+<a href="../figures/experimental_design/speaker_recording_distribution.png" target="_blank" rel="noopener">
+<img src="../figures/experimental_design/speaker_recording_distribution.png" alt="F002 - speaker_recording_distribution" loading="lazy">
+</a>
+<p>Recording counts for all 91 speakers, ordered by count.</p>
+</div>
+<div class="figure">
+<h3>F003 - recording_duration_distribution</h3>
+<a href="../figures/experimental_design/recording_duration_distribution.png" target="_blank" rel="noopener">
+<img src="../figures/experimental_design/recording_duration_distribution.png" alt="F003 - recording_duration_distribution" loading="lazy">
+</a>
+<p>Recording duration histogram with mean and median references.</p>
+</div>
+<div class="figure">
+<h3>F004 - speaker_disjoint_partition_design</h3>
+<a href="../figures/experimental_design/speaker_disjoint_partition_design.png" target="_blank" rel="noopener">
+<img src="../figures/experimental_design/speaker_disjoint_partition_design.png" alt="F004 - speaker_disjoint_partition_design" loading="lazy">
+</a>
+<p>Fixed speaker allocation within each frozen partition.</p>
+</div>
+<div class="figure">
+<h3>F005 - partition_recording_variability</h3>
+<a href="../figures/experimental_design/partition_recording_variability.png" target="_blank" rel="noopener">
+<img src="../figures/experimental_design/partition_recording_variability.png" alt="F005 - partition_recording_variability" loading="lazy">
+</a>
+<p>Recording-count distributions across the 100 frozen partitions.</p>
+</div>
+<div class="figure">
+<h3>F006 - experimental_pipeline</h3>
+<a href="../figures/experimental_design/experimental_pipeline.png" target="_blank" rel="noopener">
+<img src="../figures/experimental_design/experimental_pipeline.png" alt="F006 - experimental_pipeline" loading="lazy">
+</a>
+<p>Clean-trained classifiers evaluated on clean, identity and codec-degraded test audio using frozen preprocessing.</p>
+</div>
+</div>
+<h2>Hyperparameter Pca</h2>
+<div class="grid">
+<div class="figure">
+<h3>F007 - hyperparameter_search_rankings</h3>
+<a href="../figures/hyperparameter_pca/hyperparameter_search_rankings.png" target="_blank" rel="noopener">
+<img src="../figures/hyperparameter_pca/hyperparameter_search_rankings.png" alt="F007 - hyperparameter_search_rankings" loading="lazy">
+</a>
+<p>All 492 configurations ranked by mean clean-validation macro-F1 across five selection partitions.</p>
+</div>
+<div class="figure">
+<h3>F008 - selected_classifier_performance</h3>
+<a href="../figures/hyperparameter_pca/selected_classifier_performance.png" target="_blank" rel="noopener">
+<img src="../figures/hyperparameter_pca/selected_classifier_performance.png" alt="F008 - selected_classifier_performance" loading="lazy">
+</a>
+<p>Selected clean-validation configurations with individual partition-level scores.</p>
+</div>
+<div class="figure">
+<h3>F009 - pca_validation_performance</h3>
+<a href="../figures/hyperparameter_pca/pca_validation_performance.png" target="_blank" rel="noopener">
+<img src="../figures/hyperparameter_pca/pca_validation_performance.png" alt="F009 - pca_validation_performance" loading="lazy">
+</a>
+<p>Best and median configuration performance at each PCA setting; no PCA retains 2,048 features.</p>
+</div>
+<div class="figure">
+<h3>F010 - pca_vs_no_pca</h3>
+<a href="../figures/hyperparameter_pca/pca_vs_no_pca.png" target="_blank" rel="noopener">
+<img src="../figures/hyperparameter_pca/pca_vs_no_pca.png" alt="F010 - pca_vs_no_pca" loading="lazy">
+</a>
+<p>Performance differences between PCA and no-PCA settings with identical classifier hyperparameters.</p>
+</div>
+<div class="figure">
+<h3>F011 - pca_explained_variance</h3>
+<a href="../figures/hyperparameter_pca/pca_explained_variance.png" target="_blank" rel="noopener">
+<img src="../figures/hyperparameter_pca/pca_explained_variance.png" alt="F011 - pca_explained_variance" loading="lazy">
+</a>
+<p>Cumulative explained variance of the existing clean-training PCA models for p000-p004.</p>
+</div>
+</div>
+<h2>Performance</h2>
+<div class="grid">
+<div class="figure">
+<h3>F012 - clean_baseline_performance</h3>
+<a href="../figures/performance/clean_baseline_performance.png" target="_blank" rel="noopener">
+<img src="../figures/performance/clean_baseline_performance.png" alt="F012 - clean_baseline_performance" loading="lazy">
+</a>
+<p>Mean clean-test macro-F1 and accuracy across 100 partitions. Error bars represent sample standard deviations. Chance references apply to accuracy only.</p>
+</div>
+<div class="figure">
+<h3>F013 - degradation_performance_heatmaps</h3>
+<a href="../figures/performance/degradation_performance_heatmaps.png" target="_blank" rel="noopener">
+<img src="../figures/performance/degradation_performance_heatmaps.png" alt="F013 - degradation_performance_heatmaps" loading="lazy">
+</a>
+<p>Mean macro-F1 and accuracy for four classifiers across all 27 evaluation conditions and 100 frozen partitions.</p>
+</div>
+<div class="figure">
+<h3>F014 - degradation_baseline_difference_heatmaps</h3>
+<a href="../figures/performance/degradation_baseline_difference_heatmaps.png" target="_blank" rel="noopener">
+<img src="../figures/performance/degradation_baseline_difference_heatmaps.png" alt="F014 - degradation_baseline_difference_heatmaps" loading="lazy">
+</a>
+<p>Mean paired performance differences relative to clean speech in percentage points. Negative values indicate deterioration. The clean reference is zero by definition.</p>
+</div>
+<div class="figure">
+<h3>F015 - codec_bitrate_macro_f1_curves</h3>
+<a href="../figures/performance/codec_bitrate_macro_f1_curves.png" target="_blank" rel="noopener">
+<img src="../figures/performance/codec_bitrate_macro_f1_curves.png" alt="F015 - codec_bitrate_macro_f1_curves" loading="lazy">
+</a>
+<p>Mean Macro-F1 across the five codecs with multiple bitrate settings. Dashed lines represent classifier-specific clean baselines. Single-setting codecs are included in the overall heatmaps and degradation rankings.</p>
+</div>
+<div class="figure">
+<h3>F016 - codec_bitrate_accuracy_curves</h3>
+<a href="../figures/performance/codec_bitrate_accuracy_curves.png" target="_blank" rel="noopener">
+<img src="../figures/performance/codec_bitrate_accuracy_curves.png" alt="F016 - codec_bitrate_accuracy_curves" loading="lazy">
+</a>
+<p>Mean Accuracy across the five codecs with multiple bitrate settings. Dashed lines represent classifier-specific clean baselines. Single-setting codecs are included in the overall heatmaps and degradation rankings.</p>
+</div>
+<div class="figure">
+<h3>F017 - codec_degradation_ranking</h3>
+<a href="../figures/performance/codec_degradation_ranking.png" target="_blank" rel="noopener">
+<img src="../figures/performance/codec_degradation_ranking.png" alt="F017 - codec_degradation_ranking" loading="lazy">
+</a>
+<p>Ranking of all 25 codec conditions by mean macro-F1 loss, with equal weighting across the four classifiers. Positive loss indicates deterioration; negative loss indicates improvement. Individual classifier losses are shown as points.</p>
+</div>
+<div class="figure">
+<h3>F018 - partition_macro_f1_distributions</h3>
+<a href="../figures/performance/partition_macro_f1_distributions.png" target="_blank" rel="noopener">
+<img src="../figures/performance/partition_macro_f1_distributions.png" alt="F018 - partition_macro_f1_distributions" loading="lazy">
+</a>
+<p>Macro-F1 distributions across 100 partitions for all classifiers and conditions. Boxes represent the interquartile range, central lines represent medians, whiskers follow the 1.5-IQR convention, and diamonds represent means.</p>
+</div>
+<div class="figure">
+<h3>F019 - partition_standard_deviation_heatmaps</h3>
+<a href="../figures/performance/partition_standard_deviation_heatmaps.png" target="_blank" rel="noopener">
+<img src="../figures/performance/partition_standard_deviation_heatmaps.png" alt="F019 - partition_standard_deviation_heatmaps" loading="lazy">
+</a>
+<p>Sample standard deviations of macro-F1 and accuracy across 100 partitions, calculated using ddof=1 and expressed in percentage points.</p>
+</div>
+<div class="figure">
+<h3>F020 - partition_macro_f1_percentile_intervals</h3>
+<a href="../figures/performance/partition_macro_f1_percentile_intervals.png" target="_blank" rel="noopener">
+<img src="../figures/performance/partition_macro_f1_percentile_intervals.png" alt="F020 - partition_macro_f1_percentile_intervals" loading="lazy">
+</a>
+<p>Mean Macro-F1 and empirical 2.5th-97.5th percentile intervals across 100 partitions. These intervals describe the observed partition-level distribution and are not confidence intervals for the mean.</p>
+</div>
+<div class="figure">
+<h3>F021 - partition_accuracy_percentile_intervals</h3>
+<a href="../figures/performance/partition_accuracy_percentile_intervals.png" target="_blank" rel="noopener">
+<img src="../figures/performance/partition_accuracy_percentile_intervals.png" alt="F021 - partition_accuracy_percentile_intervals" loading="lazy">
+</a>
+<p>Mean Accuracy and empirical 2.5th-97.5th percentile intervals across 100 partitions. These intervals describe the observed partition-level distribution and are not confidence intervals for the mean.</p>
+</div>
+</div>
+<h2>Robustness</h2>
+<div class="grid">
+<div class="figure">
+<h3>F022 - classifier_absolute_degradation_losses</h3>
+<a href="../figures/robustness/classifier_absolute_degradation_losses.png" target="_blank" rel="noopener">
+<img src="../figures/robustness/classifier_absolute_degradation_losses.png" alt="F022 - classifier_absolute_degradation_losses" loading="lazy">
+</a>
+<p>Mean absolute performance losses across the 25 codec conditions. Vertical lines represent the minimum-to-maximum condition-level loss range, not confidence intervals.</p>
+</div>
+<div class="figure">
+<h3>F023 - classifier_retained_performance</h3>
+<a href="../figures/robustness/classifier_retained_performance.png" target="_blank" rel="noopener">
+<img src="../figures/robustness/classifier_retained_performance.png" alt="F023 - classifier_retained_performance" loading="lazy">
+</a>
+<p>Retained performance calculated as the condition mean divided by the corresponding classifier&#x27;s clean mean. Each point represents one codec condition; 100% indicates unchanged performance.</p>
+</div>
+<div class="figure">
+<h3>F024 - condition_specific_classifier_rankings</h3>
+<a href="../figures/robustness/condition_specific_classifier_rankings.png" target="_blank" rel="noopener">
+<img src="../figures/robustness/condition_specific_classifier_rankings.png" alt="F024 - condition_specific_classifier_rankings" loading="lazy">
+</a>
+<p>Condition-specific rankings based on absolute degraded recognition performance. Rank 1 indicates the highest performance.</p>
+</div>
+<div class="figure">
+<h3>F025 - condition_specific_robustness_rankings</h3>
+<a href="../figures/robustness/condition_specific_robustness_rankings.png" target="_blank" rel="noopener">
+<img src="../figures/robustness/condition_specific_robustness_rankings.png" alt="F025 - condition_specific_robustness_rankings" loading="lazy">
+</a>
+<p>Condition-specific rankings based on absolute performance loss relative to each classifier&#x27;s clean baseline. Rank 1 indicates the smallest loss.</p>
+</div>
+<div class="figure">
+<h3>F026 - codec_specific_classifier_robustness</h3>
+<a href="../figures/robustness/codec_specific_classifier_robustness.png" target="_blank" rel="noopener">
+<img src="../figures/robustness/codec_specific_classifier_robustness.png" alt="F026 - codec_specific_classifier_robustness" loading="lazy">
+</a>
+<p>Mean absolute performance losses within each codec type. Conditions are equally weighted within each type. The number of evaluated settings differs between codecs.</p>
+</div>
+<div class="figure">
+<h3>F027 - baseline_robustness_relationship</h3>
+<a href="../figures/robustness/baseline_robustness_relationship.png" target="_blank" rel="noopener">
+<img src="../figures/robustness/baseline_robustness_relationship.png" alt="F027 - baseline_robustness_relationship" loading="lazy">
+</a>
+<p>Descriptive relationships between clean performance and mean absolute loss or retained performance. Each point represents one classifier. Correlations are descriptive and are not inferential tests.</p>
+</div>
+</div>
+<h2>Statistical Significance</h2>
+<div class="grid">
+<div class="figure">
+<h3>F028 - paired_macro_f1_differences</h3>
+<a href="../figures/statistical_significance/paired_macro_f1_differences.png" target="_blank" rel="noopener">
+<img src="../figures/statistical_significance/paired_macro_f1_differences.png" alt="F028 - paired_macro_f1_differences" loading="lazy">
+</a>
+<p>Mean paired Macro-F1 differences and empirical percentile intervals across the 100 frozen partitions. Intervals describe observed variability, not confidence intervals.</p>
+</div>
+<div class="figure">
+<h3>F029 - paired_accuracy_differences</h3>
+<a href="../figures/statistical_significance/paired_accuracy_differences.png" target="_blank" rel="noopener">
+<img src="../figures/statistical_significance/paired_accuracy_differences.png" alt="F029 - paired_accuracy_differences" loading="lazy">
+</a>
+<p>Mean paired Accuracy differences and empirical percentile intervals across the 100 frozen partitions. Intervals describe observed variability, not confidence intervals.</p>
+</div>
+<div class="figure">
+<h3>F030 - macro_f1_statistical_significance_heatmaps</h3>
+<a href="../figures/statistical_significance/macro_f1_statistical_significance_heatmaps.png" target="_blank" rel="noopener">
+<img src="../figures/statistical_significance/macro_f1_statistical_significance_heatmaps.png" alt="F030 - macro_f1_statistical_significance_heatmaps" loading="lazy">
+</a>
+<p>Raw and Holm-adjusted Macro-F1 p-values from paired Wilcoxon signed-rank tests. Classifier-wise correction covers 25 codec comparisons; global correction covers 100 comparisons separately for each metric.</p>
+</div>
+<div class="figure">
+<h3>F031 - accuracy_statistical_significance_heatmaps</h3>
+<a href="../figures/statistical_significance/accuracy_statistical_significance_heatmaps.png" target="_blank" rel="noopener">
+<img src="../figures/statistical_significance/accuracy_statistical_significance_heatmaps.png" alt="F031 - accuracy_statistical_significance_heatmaps" loading="lazy">
+</a>
+<p>Raw and Holm-adjusted Accuracy p-values from paired Wilcoxon signed-rank tests. Classifier-wise correction covers 25 codec comparisons; global correction covers 100 comparisons separately for each metric.</p>
+</div>
+<div class="figure">
+<h3>F032 - performance_loss_vs_statistical_significance</h3>
+<a href="../figures/statistical_significance/performance_loss_vs_statistical_significance.png" target="_blank" rel="noopener">
+<img src="../figures/statistical_significance/performance_loss_vs_statistical_significance.png" alt="F032 - performance_loss_vs_statistical_significance" loading="lazy">
+</a>
+<p>Mean paired performance loss compared with globally Holm-adjusted p-values. Each point represents one classifier-codec comparison. Statistical significance does not establish practical importance.</p>
+</div>
+</div>
+<h2>Emotion Level</h2>
+<div class="grid">
+<div class="figure">
+<h3>F033 - clean_emotion_f1_heatmap</h3>
+<a href="../figures/emotion_level/clean_emotion_f1_heatmap.png" target="_blank" rel="noopener">
+<img src="../figures/emotion_level/clean_emotion_f1_heatmap.png" alt="F033 - clean_emotion_f1_heatmap" loading="lazy">
+</a>
+<p>Mean per-emotion F1 across 100 clean-test partitions.</p>
+</div>
+<div class="figure">
+<h3>F034 - emotion_condition_f1_heatmaps</h3>
+<a href="../figures/emotion_level/emotion_condition_f1_heatmaps.png" target="_blank" rel="noopener">
+<img src="../figures/emotion_level/emotion_condition_f1_heatmaps.png" alt="F034 - emotion_condition_f1_heatmaps" loading="lazy">
+</a>
+<p>Per-emotion F1 across all classifiers and 27 evaluation conditions.</p>
+</div>
+<div class="figure">
+<h3>F035 - emotion_degradation_loss_heatmaps</h3>
+<a href="../figures/emotion_level/emotion_degradation_loss_heatmaps.png" target="_blank" rel="noopener">
+<img src="../figures/emotion_level/emotion_degradation_loss_heatmaps.png" alt="F035 - emotion_degradation_loss_heatmaps" loading="lazy">
+</a>
+<p>Mean emotion F1 losses relative to clean speech. Positive values indicate deterioration and negative values indicate improvement.</p>
+</div>
+<div class="figure">
+<h3>F036 - emotion_vulnerability_ranking</h3>
+<a href="../figures/emotion_level/emotion_vulnerability_ranking.png" target="_blank" rel="noopener">
+<img src="../figures/emotion_level/emotion_vulnerability_ranking.png" alt="F036 - emotion_vulnerability_ranking" loading="lazy">
+</a>
+<p>Emotions ranked by their mean F1 loss across four classifiers and 25 codec conditions. Individual classifier averages are shown as points.</p>
+</div>
+<div class="figure">
+<h3>F037 - emotion_vulnerability_bitrate_curves</h3>
+<a href="../figures/emotion_level/emotion_vulnerability_bitrate_curves.png" target="_blank" rel="noopener">
+<img src="../figures/emotion_level/emotion_vulnerability_bitrate_curves.png" alt="F037 - emotion_vulnerability_bitrate_curves" loading="lazy">
+</a>
+<p>Mean emotion F1 losses across the four classifiers for each multi-bitrate codec. Positive values represent deterioration relative to clean speech.</p>
+</div>
+<div class="figure">
+<h3>F038 - clean_confusion_matrices_overview</h3>
+<a href="../figures/emotion_level/clean_confusion_matrices_overview.png" target="_blank" rel="noopener">
+<img src="../figures/emotion_level/clean_confusion_matrices_overview.png" alt="F038 - clean_confusion_matrices_overview" loading="lazy">
+</a>
+<p>Clean confusion matrices obtained by averaging row-normalized matrices across 100 partitions.</p>
+</div>
+<div class="figure">
+<h3>F147 - classification_error_shift_heatmaps</h3>
+<a href="../figures/emotion_level/classification_error_shift_heatmaps.png" target="_blank" rel="noopener">
+<img src="../figures/emotion_level/classification_error_shift_heatmaps.png" alt="F147 - classification_error_shift_heatmaps" loading="lazy">
+</a>
+<p>Mean changes in row-normalized confusion matrices relative to clean speech, averaged across the 25 codec conditions for each classifier. Off-diagonal increases indicate more frequent misclassification.</p>
+</div>
+</div>
+<h2>Confusion Matrices</h2>
+<div class="grid">
+<div class="figure">
+<h3>F039 - svm_clean_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_clean_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_clean_confusion_matrix.png" alt="F039 - svm_clean_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Clean, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F040 - svm_identity_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_identity_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_identity_confusion_matrix.png" alt="F040 - svm_identity_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Identity, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F041 - svm_g711_alaw_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_g711_alaw_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_g711_alaw_confusion_matrix.png" alt="F041 - svm_g711_alaw_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under G.711 A-law, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F042 - svm_g711_ulaw_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_g711_ulaw_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_g711_ulaw_confusion_matrix.png" alt="F042 - svm_g711_ulaw_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under G.711 mu-law, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F043 - svm_g722_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_g722_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_g722_64k_confusion_matrix.png" alt="F043 - svm_g722_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under G.722 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F044 - svm_g726_16k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_g726_16k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_g726_16k_confusion_matrix.png" alt="F044 - svm_g726_16k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under G.726 16k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F045 - svm_g726_24k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_g726_24k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_g726_24k_confusion_matrix.png" alt="F045 - svm_g726_24k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under G.726 24k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F046 - svm_g726_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_g726_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_g726_32k_confusion_matrix.png" alt="F046 - svm_g726_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under G.726 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F047 - svm_g726_40k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_g726_40k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_g726_40k_confusion_matrix.png" alt="F047 - svm_g726_40k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under G.726 40k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F048 - svm_gsm_fr_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_gsm_fr_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_gsm_fr_confusion_matrix.png" alt="F048 - svm_gsm_fr_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under GSM-FR, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F049 - svm_opus_6k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_opus_6k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_opus_6k_confusion_matrix.png" alt="F049 - svm_opus_6k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Opus 6k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F050 - svm_opus_8k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_opus_8k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_opus_8k_confusion_matrix.png" alt="F050 - svm_opus_8k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Opus 8k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F051 - svm_opus_12k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_opus_12k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_opus_12k_confusion_matrix.png" alt="F051 - svm_opus_12k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Opus 12k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F052 - svm_opus_16k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_opus_16k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_opus_16k_confusion_matrix.png" alt="F052 - svm_opus_16k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Opus 16k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F053 - svm_opus_24k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_opus_24k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_opus_24k_confusion_matrix.png" alt="F053 - svm_opus_24k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Opus 24k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F054 - svm_opus_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_opus_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_opus_32k_confusion_matrix.png" alt="F054 - svm_opus_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Opus 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F055 - svm_opus_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_opus_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_opus_64k_confusion_matrix.png" alt="F055 - svm_opus_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Opus 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F056 - svm_speex_nb_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_speex_nb_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_speex_nb_confusion_matrix.png" alt="F056 - svm_speex_nb_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Speex NB, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F057 - svm_codec2_1600_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_codec2_1600_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_codec2_1600_confusion_matrix.png" alt="F057 - svm_codec2_1600_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Codec2 1.6k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F058 - svm_codec2_2400_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_codec2_2400_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_codec2_2400_confusion_matrix.png" alt="F058 - svm_codec2_2400_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Codec2 2.4k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F059 - svm_codec2_3200_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_codec2_3200_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_codec2_3200_confusion_matrix.png" alt="F059 - svm_codec2_3200_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under Codec2 3.2k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F060 - svm_mp3_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_mp3_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_mp3_32k_confusion_matrix.png" alt="F060 - svm_mp3_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under MP3 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F061 - svm_mp3_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_mp3_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_mp3_64k_confusion_matrix.png" alt="F061 - svm_mp3_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under MP3 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F062 - svm_mp3_128k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_mp3_128k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_mp3_128k_confusion_matrix.png" alt="F062 - svm_mp3_128k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under MP3 128k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F063 - svm_aac_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_aac_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_aac_32k_confusion_matrix.png" alt="F063 - svm_aac_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under AAC 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F064 - svm_aac_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_aac_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_aac_64k_confusion_matrix.png" alt="F064 - svm_aac_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under AAC 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F065 - svm_aac_128k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/svm_aac_128k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/svm_aac_128k_confusion_matrix.png" alt="F065 - svm_aac_128k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for SVM under AAC 128k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F066 - mlp_clean_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_clean_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_clean_confusion_matrix.png" alt="F066 - mlp_clean_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Clean, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F067 - mlp_identity_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_identity_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_identity_confusion_matrix.png" alt="F067 - mlp_identity_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Identity, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F068 - mlp_g711_alaw_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_g711_alaw_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_g711_alaw_confusion_matrix.png" alt="F068 - mlp_g711_alaw_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under G.711 A-law, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F069 - mlp_g711_ulaw_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_g711_ulaw_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_g711_ulaw_confusion_matrix.png" alt="F069 - mlp_g711_ulaw_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under G.711 mu-law, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F070 - mlp_g722_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_g722_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_g722_64k_confusion_matrix.png" alt="F070 - mlp_g722_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under G.722 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F071 - mlp_g726_16k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_g726_16k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_g726_16k_confusion_matrix.png" alt="F071 - mlp_g726_16k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under G.726 16k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F072 - mlp_g726_24k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_g726_24k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_g726_24k_confusion_matrix.png" alt="F072 - mlp_g726_24k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under G.726 24k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F073 - mlp_g726_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_g726_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_g726_32k_confusion_matrix.png" alt="F073 - mlp_g726_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under G.726 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F074 - mlp_g726_40k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_g726_40k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_g726_40k_confusion_matrix.png" alt="F074 - mlp_g726_40k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under G.726 40k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F075 - mlp_gsm_fr_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_gsm_fr_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_gsm_fr_confusion_matrix.png" alt="F075 - mlp_gsm_fr_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under GSM-FR, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F076 - mlp_opus_6k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_opus_6k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_opus_6k_confusion_matrix.png" alt="F076 - mlp_opus_6k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Opus 6k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F077 - mlp_opus_8k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_opus_8k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_opus_8k_confusion_matrix.png" alt="F077 - mlp_opus_8k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Opus 8k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F078 - mlp_opus_12k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_opus_12k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_opus_12k_confusion_matrix.png" alt="F078 - mlp_opus_12k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Opus 12k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F079 - mlp_opus_16k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_opus_16k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_opus_16k_confusion_matrix.png" alt="F079 - mlp_opus_16k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Opus 16k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F080 - mlp_opus_24k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_opus_24k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_opus_24k_confusion_matrix.png" alt="F080 - mlp_opus_24k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Opus 24k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F081 - mlp_opus_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_opus_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_opus_32k_confusion_matrix.png" alt="F081 - mlp_opus_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Opus 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F082 - mlp_opus_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_opus_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_opus_64k_confusion_matrix.png" alt="F082 - mlp_opus_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Opus 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F083 - mlp_speex_nb_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_speex_nb_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_speex_nb_confusion_matrix.png" alt="F083 - mlp_speex_nb_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Speex NB, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F084 - mlp_codec2_1600_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_codec2_1600_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_codec2_1600_confusion_matrix.png" alt="F084 - mlp_codec2_1600_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Codec2 1.6k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F085 - mlp_codec2_2400_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_codec2_2400_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_codec2_2400_confusion_matrix.png" alt="F085 - mlp_codec2_2400_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Codec2 2.4k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F086 - mlp_codec2_3200_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_codec2_3200_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_codec2_3200_confusion_matrix.png" alt="F086 - mlp_codec2_3200_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under Codec2 3.2k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F087 - mlp_mp3_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_mp3_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_mp3_32k_confusion_matrix.png" alt="F087 - mlp_mp3_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under MP3 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F088 - mlp_mp3_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_mp3_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_mp3_64k_confusion_matrix.png" alt="F088 - mlp_mp3_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under MP3 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F089 - mlp_mp3_128k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_mp3_128k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_mp3_128k_confusion_matrix.png" alt="F089 - mlp_mp3_128k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under MP3 128k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F090 - mlp_aac_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_aac_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_aac_32k_confusion_matrix.png" alt="F090 - mlp_aac_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under AAC 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F091 - mlp_aac_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_aac_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_aac_64k_confusion_matrix.png" alt="F091 - mlp_aac_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under AAC 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F092 - mlp_aac_128k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/mlp_aac_128k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/mlp_aac_128k_confusion_matrix.png" alt="F092 - mlp_aac_128k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for MLP under AAC 128k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F093 - random_forest_clean_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_clean_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_clean_confusion_matrix.png" alt="F093 - random_forest_clean_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Clean, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F094 - random_forest_identity_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_identity_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_identity_confusion_matrix.png" alt="F094 - random_forest_identity_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Identity, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F095 - random_forest_g711_alaw_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_g711_alaw_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_g711_alaw_confusion_matrix.png" alt="F095 - random_forest_g711_alaw_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under G.711 A-law, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F096 - random_forest_g711_ulaw_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_g711_ulaw_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_g711_ulaw_confusion_matrix.png" alt="F096 - random_forest_g711_ulaw_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under G.711 mu-law, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F097 - random_forest_g722_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_g722_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_g722_64k_confusion_matrix.png" alt="F097 - random_forest_g722_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under G.722 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F098 - random_forest_g726_16k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_g726_16k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_g726_16k_confusion_matrix.png" alt="F098 - random_forest_g726_16k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under G.726 16k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F099 - random_forest_g726_24k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_g726_24k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_g726_24k_confusion_matrix.png" alt="F099 - random_forest_g726_24k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under G.726 24k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F100 - random_forest_g726_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_g726_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_g726_32k_confusion_matrix.png" alt="F100 - random_forest_g726_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under G.726 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F101 - random_forest_g726_40k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_g726_40k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_g726_40k_confusion_matrix.png" alt="F101 - random_forest_g726_40k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under G.726 40k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F102 - random_forest_gsm_fr_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_gsm_fr_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_gsm_fr_confusion_matrix.png" alt="F102 - random_forest_gsm_fr_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under GSM-FR, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F103 - random_forest_opus_6k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_opus_6k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_opus_6k_confusion_matrix.png" alt="F103 - random_forest_opus_6k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Opus 6k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F104 - random_forest_opus_8k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_opus_8k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_opus_8k_confusion_matrix.png" alt="F104 - random_forest_opus_8k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Opus 8k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F105 - random_forest_opus_12k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_opus_12k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_opus_12k_confusion_matrix.png" alt="F105 - random_forest_opus_12k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Opus 12k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F106 - random_forest_opus_16k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_opus_16k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_opus_16k_confusion_matrix.png" alt="F106 - random_forest_opus_16k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Opus 16k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F107 - random_forest_opus_24k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_opus_24k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_opus_24k_confusion_matrix.png" alt="F107 - random_forest_opus_24k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Opus 24k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F108 - random_forest_opus_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_opus_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_opus_32k_confusion_matrix.png" alt="F108 - random_forest_opus_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Opus 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F109 - random_forest_opus_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_opus_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_opus_64k_confusion_matrix.png" alt="F109 - random_forest_opus_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Opus 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F110 - random_forest_speex_nb_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_speex_nb_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_speex_nb_confusion_matrix.png" alt="F110 - random_forest_speex_nb_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Speex NB, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F111 - random_forest_codec2_1600_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_codec2_1600_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_codec2_1600_confusion_matrix.png" alt="F111 - random_forest_codec2_1600_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Codec2 1.6k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F112 - random_forest_codec2_2400_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_codec2_2400_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_codec2_2400_confusion_matrix.png" alt="F112 - random_forest_codec2_2400_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Codec2 2.4k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F113 - random_forest_codec2_3200_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_codec2_3200_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_codec2_3200_confusion_matrix.png" alt="F113 - random_forest_codec2_3200_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under Codec2 3.2k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F114 - random_forest_mp3_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_mp3_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_mp3_32k_confusion_matrix.png" alt="F114 - random_forest_mp3_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under MP3 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F115 - random_forest_mp3_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_mp3_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_mp3_64k_confusion_matrix.png" alt="F115 - random_forest_mp3_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under MP3 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F116 - random_forest_mp3_128k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_mp3_128k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_mp3_128k_confusion_matrix.png" alt="F116 - random_forest_mp3_128k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under MP3 128k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F117 - random_forest_aac_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_aac_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_aac_32k_confusion_matrix.png" alt="F117 - random_forest_aac_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under AAC 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F118 - random_forest_aac_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_aac_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_aac_64k_confusion_matrix.png" alt="F118 - random_forest_aac_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under AAC 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F119 - random_forest_aac_128k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/random_forest_aac_128k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/random_forest_aac_128k_confusion_matrix.png" alt="F119 - random_forest_aac_128k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for Random Forest under AAC 128k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F120 - knn_clean_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_clean_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_clean_confusion_matrix.png" alt="F120 - knn_clean_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Clean, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F121 - knn_identity_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_identity_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_identity_confusion_matrix.png" alt="F121 - knn_identity_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Identity, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F122 - knn_g711_alaw_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_g711_alaw_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_g711_alaw_confusion_matrix.png" alt="F122 - knn_g711_alaw_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under G.711 A-law, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F123 - knn_g711_ulaw_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_g711_ulaw_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_g711_ulaw_confusion_matrix.png" alt="F123 - knn_g711_ulaw_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under G.711 mu-law, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F124 - knn_g722_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_g722_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_g722_64k_confusion_matrix.png" alt="F124 - knn_g722_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under G.722 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F125 - knn_g726_16k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_g726_16k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_g726_16k_confusion_matrix.png" alt="F125 - knn_g726_16k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under G.726 16k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F126 - knn_g726_24k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_g726_24k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_g726_24k_confusion_matrix.png" alt="F126 - knn_g726_24k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under G.726 24k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F127 - knn_g726_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_g726_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_g726_32k_confusion_matrix.png" alt="F127 - knn_g726_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under G.726 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F128 - knn_g726_40k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_g726_40k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_g726_40k_confusion_matrix.png" alt="F128 - knn_g726_40k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under G.726 40k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F129 - knn_gsm_fr_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_gsm_fr_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_gsm_fr_confusion_matrix.png" alt="F129 - knn_gsm_fr_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under GSM-FR, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F130 - knn_opus_6k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_opus_6k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_opus_6k_confusion_matrix.png" alt="F130 - knn_opus_6k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Opus 6k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F131 - knn_opus_8k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_opus_8k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_opus_8k_confusion_matrix.png" alt="F131 - knn_opus_8k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Opus 8k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F132 - knn_opus_12k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_opus_12k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_opus_12k_confusion_matrix.png" alt="F132 - knn_opus_12k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Opus 12k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F133 - knn_opus_16k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_opus_16k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_opus_16k_confusion_matrix.png" alt="F133 - knn_opus_16k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Opus 16k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F134 - knn_opus_24k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_opus_24k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_opus_24k_confusion_matrix.png" alt="F134 - knn_opus_24k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Opus 24k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F135 - knn_opus_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_opus_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_opus_32k_confusion_matrix.png" alt="F135 - knn_opus_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Opus 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F136 - knn_opus_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_opus_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_opus_64k_confusion_matrix.png" alt="F136 - knn_opus_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Opus 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F137 - knn_speex_nb_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_speex_nb_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_speex_nb_confusion_matrix.png" alt="F137 - knn_speex_nb_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Speex NB, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F138 - knn_codec2_1600_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_codec2_1600_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_codec2_1600_confusion_matrix.png" alt="F138 - knn_codec2_1600_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Codec2 1.6k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F139 - knn_codec2_2400_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_codec2_2400_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_codec2_2400_confusion_matrix.png" alt="F139 - knn_codec2_2400_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Codec2 2.4k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F140 - knn_codec2_3200_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_codec2_3200_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_codec2_3200_confusion_matrix.png" alt="F140 - knn_codec2_3200_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under Codec2 3.2k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F141 - knn_mp3_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_mp3_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_mp3_32k_confusion_matrix.png" alt="F141 - knn_mp3_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under MP3 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F142 - knn_mp3_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_mp3_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_mp3_64k_confusion_matrix.png" alt="F142 - knn_mp3_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under MP3 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F143 - knn_mp3_128k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_mp3_128k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_mp3_128k_confusion_matrix.png" alt="F143 - knn_mp3_128k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under MP3 128k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F144 - knn_aac_32k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_aac_32k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_aac_32k_confusion_matrix.png" alt="F144 - knn_aac_32k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under AAC 32k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F145 - knn_aac_64k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_aac_64k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_aac_64k_confusion_matrix.png" alt="F145 - knn_aac_64k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under AAC 64k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+<div class="figure">
+<h3>F146 - knn_aac_128k_confusion_matrix</h3>
+<a href="../figures/confusion_matrices/knn_aac_128k_confusion_matrix.png" target="_blank" rel="noopener">
+<img src="../figures/confusion_matrices/knn_aac_128k_confusion_matrix.png" alt="F146 - knn_aac_128k_confusion_matrix" loading="lazy">
+</a>
+<p>Mean partition-row-normalized confusion matrix for k-NN under AAC 128k, based on 100 frozen partitions. Rows denote true emotions and columns denote predictions.</p>
+</div>
+</div>
+</body>
+</html>

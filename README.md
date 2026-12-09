@@ -673,6 +673,60 @@ Terminal execution evidence is to be preserved in `terminal_evidence.md` during 
 
 **Reproducibility boundary:** The repository distributes lightweight code, statistical datasets and validation documentation. The full statistical calculation and final validation pipeline requires the original Task 5 CSV, the 10,800 local confusion matrices, frozen partitions and the recorded software environment, plus the provenance inputs listed above for final validation. A GitHub clone alone cannot reproduce the full pipeline when excluded local artifacts are unavailable. Byte-identical reproducibility is established for the recorded environment, not guaranteed across operating systems or library versions.
 
+
+### Task 7 — Analysis and Visualization
+
+Task 7 analyzes the validated experimental and statistical results from Tasks 5 and 6. The analysis covers experimental design, hyperparameter selection, PCA dimensionality, codec degradation, classifier robustness, statistical significance, emotion vulnerability and classification error patterns. No additional feature extraction, model training or hypothesis testing is performed.
+
+**1. Analysis implementation**
+
+| Subtask | Description |
+|---|---|
+| 7.1 | Analysis preparation and visualization configuration |
+| 7.2 | Experimental design visualization |
+| 7.3 | Hyperparameter and PCA analysis |
+| 7.4 | Overall performance and degradation analysis |
+| 7.5 | Classifier robustness analysis |
+| 7.6 | Statistical significance analysis |
+| 7.7 | Emotion-level and confusion-matrix analysis |
+| 7.8 | Figure generation and reproducibility validation |
+
+**2. Reproduction**
+
+Run the consolidated analysis pipeline from the repository root with the virtual environment activated:
+
+```powershell
+python "scripts/TASK 7/t7_08_generate_all_figures.py"
+```
+
+The script executes the seven preceding analysis scripts, regenerates the figures and analytical tables, and verifies numerical and visual reproducibility against existing outputs.
+
+The validated Task 1–6 artifacts, required local feature and preprocessing files, and compatible software environment must be available.
+
+**3. Generated outputs**
+
+| Output | Quantity |
+|---|---:|
+| Principal scientific figures | 39 |
+| Supplementary normalized confusion matrices | 108 |
+| Total PNG figures (300 DPI) | 147 |
+| Analytical CSV tables | 25 |
+| Python analysis and validation scripts | 8 |
+
+All outputs are stored in `outputs/TASK 7/`, organized into `figures/`, `tables/`, `documentation/`, and `validation/`.
+
+**4. Final validation**
+
+All 30 implementation activities were completed successfully. The 147 PNG figures were reproduced pixel-identically, all 25 analytical tables were reproduced numerically, and zero numerical discrepancies were detected. Final visual inspection was completed.
+
+The consolidated documentation is available in:
+
+- `outputs/TASK 7/documentation/figure_inventory.csv`
+- `outputs/TASK 7/documentation/figure_captions.md`
+- `outputs/TASK 7/documentation/figure_gallery.html`
+- `outputs/TASK 7/validation/figure_generation_verification.json`
+
+
 ## Progress
 
 | Task | Description | Status |
@@ -683,7 +737,7 @@ Terminal execution evidence is to be preserved in `terminal_evidence.md` during 
 | 4 | XLS-R feature extraction | Done |
 | 5 | Classification (SVM, k-NN, RF, MLP) | Done |
 | 6 | Metrics and statistics | Done |
-| 7 | Analysis and report | Ongoing |
+| 7 | Analysis and report | Done |
 
 ## Limitations
 
